@@ -8,7 +8,7 @@
     "dev:ip": "next dev --hostname 0.0.0.0 --port 3000",
     "build": "next build",
     "preview": "node scripts/serve-out.mjs --port 3000",
-    "preview:e2e": "next start --hostname 127.0.0.1 --port 3101",
+    "preview:e2e": "node scripts/serve-out.mjs --port 3101",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

@@ -1,17 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 /**
- * Local-only visual regression net for the refactor. Snapshots are platform specific, so CI skips it.
+ * Local-only visual regression net for the one-page home (mockup 2026-12-23). Snapshots are platform specific, so CI skips it.
  * Update intentionally with: pnpm exec playwright test visual-baseline --update-snapshots
  */
-const SECTION_IDS = ['hero', 'featured-projects', 'experience', 'contact'] as const
-
-const SCENES = {
-  hero: 'hero',
-  'featured-projects': 'projects',
-  experience: 'experience',
-  contact: 'contact',
-} as const
+const SECTION_IDS = ['top', 'apps', 'work', 'contact'] as const
 
 const FREEZE_CSS = `
   *, *::before, *::after {
@@ -28,7 +21,7 @@ test.describe('Visual baseline', () => {
   for (const sectionId of SECTION_IDS) {
     test(`section ${sectionId}`, async ({ page }) => {
       await page.goto('/')
-      await page.waitForLoadState('networkidle')
+      await page.waitForLoadState('load')
       await page.addStyleTag({ content: FREEZE_CSS })
 
       await page.evaluate((id) => {
@@ -37,9 +30,6 @@ test.describe('Visual baseline', () => {
           window.scrollTo({ top: target.offsetTop, behavior: 'instant' })
         }
       }, sectionId)
-
-      // The lights glide to the section's scene; wait for the scene attribute, then freeze
-      await page.waitForFunction((scene) => document.documentElement.dataset.scene === scene, SCENES[sectionId])
       await page.waitForTimeout(300)
 
       await expect(page).toHaveScreenshot(`${sectionId}.png`, {

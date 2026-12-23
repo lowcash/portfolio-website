@@ -18,11 +18,13 @@ test.describe('Automated accessibility scan', () => {
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([])
   })
 
-  test('the page with the dev console open has no serious or critical violations either', async ({ page }) => {
+  test('the page after jumping to the contact section has no serious or critical violations either', async ({
+    page,
+  }) => {
     await page.goto('/')
-    await page.waitForLoadState('networkidle')
-    await page.getByRole('button', { name: 'Toggle developer console' }).click()
-    await expect(page.locator('#orb-setting-animationSpeed')).toBeVisible()
+    await page.waitForLoadState('load')
+    await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'contact' }).click()
+    await expect(page.locator('#contact')).toBeInViewport()
 
     const blocking = blockingOf(await scan(page))
 

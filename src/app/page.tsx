@@ -23,7 +23,8 @@ export default function HomePage() {
     <>
       <header id='top' className='app-bar'>
         <nav className='app-bar__crumbs' aria-label='breadcrumb'>
-          <a href='#top'>lowcash.dev</a>
+          {/* href='#' : the sticky app bar is already in view at the top, so '#top' would not scroll */}
+          <a href='#'>lowcash.dev</a>
           <span className='app-bar__sep' aria-hidden='true'>
             /
           </span>
@@ -36,7 +37,7 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <main className='pf-page'>
+      <main id='main-content' className='pf-page'>
         <section className='pf-hero' aria-labelledby='hero-h'>
           <h1 id='hero-h'>Lukáš Machala</h1>
           <p className='pf-hero__line'>
