@@ -1,0 +1,7 @@
+{
+  "serve": "pnpm exec next start --hostname 127.0.0.1 --port {port}",
+  "urls": [{ "path": "/" }],
+  "widths": [1280, 390],
+  "schemes": ["dark", "light"],
+  "ready": "/"
+}

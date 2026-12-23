@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang='en' className={`${serif.variable} ${serifItalic.variable} ${mono.variable}`}>
-      <body>
+      <body className='pf app-shell'>
         {/* Controls that need JavaScript are visible by default and hidden only when scripting is off */}
         <noscript>
           <style>{'.js-only{display:none}.no-js-only{display:revert}'}</style>
