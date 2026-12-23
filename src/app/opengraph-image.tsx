@@ -2,6 +2,8 @@ import { ImageResponse } from 'next/og'
 
 import { OPEN_GRAPH_IMAGE } from '@/lib/site-config'
 
+export const dynamic = 'force-static'
+
 export const alt = OPEN_GRAPH_IMAGE.alt
 export const contentType = 'image/png'
 export const size = OPEN_GRAPH_IMAGE.size

@@ -42,7 +42,7 @@ type PortfolioSiteConfig = {
 
 const SITE_CONFIG = {
   site: {
-    url: 'https://lowcash.dev',
+    url: 'https://132-226-195-7.sslip.io',
     name: 'lowcash.dev',
     shortName: 'lowcash.dev',
     title: 'Lukáš Machala – Software Engineer',

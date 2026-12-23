@@ -41,8 +41,8 @@ Tests run against a production preview build on port 3101 to avoid port conflict
 
 ## Production
 
-Production URL: [https://lowcash.dev](https://lowcash.dev)
-Current deployment target: Vercel
+Production URL: [https://132-226-195-7.sslip.io](https://132-226-195-7.sslip.io) (the VPS root, static export in `out/`)
+Deploy: `pnpm build`, then copy `out/` to the VPS root with `shared/tools/vps-env.sh` (see the agent-os docs).
 
 **Author**: Lowcash  
 **License**: MIT

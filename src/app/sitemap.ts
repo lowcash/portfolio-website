@@ -4,6 +4,8 @@ import { SITE_IDENTITY } from '@/lib/site-config'
 
 import { getCanonicalSiteUrl, isProductionLikeEnvironment } from './seo-env'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isProductionLikeEnvironment()) {
     return []

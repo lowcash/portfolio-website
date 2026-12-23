@@ -1,659 +1,314 @@
-/* Portfolio home: the approved 2026-12-23 mockup CSS (Night Paper tokens, app bar). Fonts load through layout.tsx. */
+/* Portfolio home: one column, plain sections. Tokens come from src/styles/theme.css. Fonts load through layout.tsx. */
 
-/* App top bar (full viewport width: the bar and its line span the window, its content in one centred column; only the page content inside <main class="app-content"> is limited by its own max-width). One component for every hosted app (web and game). Desktop (Electron) apps have none.
-   Tokens only (shared/design/tokens.css). Integration, 3 lines:
-     1. <body class="app-shell">, the bar is its first child: AppBar.renderAppBar({...}) (app-bar.js)
-     2. the app's content is the next child: <main class="app-content"> ... </main>
-     3. link this file and app-bar.js; set the title with AppBar.appTitle(page, app)
-   The bar stays in flow (never overlaps); the content fills the rest of 100dvh and scrolls on its own. */
-
+/* Spacing: only these steps (the shared design token scale). Gaps and margins use them, nothing else. */
 :root {
-  --app-bar-h: calc(var(--layout-row) + var(--space-2)); /* one row (32) plus the item gap (8) = 40: the crumb text is trimmed to its cap height, so the bar is its row plus air, on the 4 px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
 }
 
-/* The body generates no box (display: contents), so its UA body spacing cannot add height and make the page scroll.
-   The column (bar, then content) and the 100dvh height move to <html>, which has no spacing of its own. */
-.app-shell {
-  display: contents;
+/* Ink-to-ink spacing: text is trimmed to cap height and baseline, so the gaps above are the visible gaps. */
+.pf :where(h1, h2, h3, p, li, span, a, dt, dd) {
+  text-box: trim-both cap alphabetic;
 }
 
-html:has(> body.app-shell) {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-.app-bar {
-  flex: 0 0 var(--app-bar-h);
-  block-size: var(--app-bar-h); /* fixed: the bar never grows or shrinks with its content, so the page below never moves */
-  min-block-size: var(--app-bar-h);
-  max-block-size: var(--app-bar-h);
-  height: var(--app-bar-h);
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-width: 0;
-  /* Inner container, the same on every page: the bar spans the window, its content sits in a centred column of --layout-page-max (the gallery page width) plus the gutter. */
-  padding: 0 calc(var(--layout-gutter) + max(0px, (100% - var(--layout-page-max, 1800px)) / 2));
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1;
-  color: var(--color-muted);
-}
-
-/* The gap is --space-3 (12 px): the "/" separator is a crumb item of its own, so the ink gap to each neighbour
-   (Hub, the page) stays above the 10 px glued floor. Horizontal clip only: overflow hidden would cut descenders
-   (the nav's trimmed box is cap-high, 9 px, and the glyphs hang below it). */
-.app-bar__crumbs {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-  overflow-x: clip; overflow-y: visible;
-  white-space: nowrap;
-}
-
-.app-bar__crumbs a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.app-bar__crumbs a:hover {
-  color: var(--color-text);
-  text-decoration: underline;
-}
-
-.app-bar__crumbs a:focus-visible,
-.app-bar__actions :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.app-bar__item,
-.app-bar__current {
-  min-width: 0;
-  overflow-x: clip; overflow-y: visible;
-  text-overflow: ellipsis; text-box: trim-both cap alphabetic;
-}
-
-.app-bar__current {
-  color: var(--color-text);
-}
-
-.app-bar__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex: 0 0 auto;
-}
-
-.app-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
-}
-
-/* Portfolio home mockup: Night Paper tokens (portfolio-website src/styles/theme.css). Square corners, no ornament.
-   Rhythm: 4/8/12/16/24/32/64 px. Spacing is gap and padding only; the reset (all: unset inside :where) strips the browser's block spacing. */
-:root {
-  --color-bg: oklch(0.155 0.014 275);
-  --color-surface: oklch(0.2 0.018 275);
-  --color-text: oklch(0.945 0.012 85);
-  --color-ink-2: oklch(0.81 0.014 85);
-  --color-muted: oklch(0.72 0.02 275);
-  --color-border: oklch(0.945 0.012 85 / 0.12);
-  --color-accent: oklch(0.66 0.22 350);
-  --font-serif: 'Fraunces', 'Iowan Old Style', Palatino, Georgia, serif;
-  --font-mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --text-xs: 0.75rem;
-  --layout-row: 2rem;
-  --layout-gutter: 1rem;
-  --layout-page-max: 60rem;
-  --space-2: 0.75rem;
-  --space-3: 0.75rem;
+.pf :where(p, li) {
+  text-wrap: pretty;
 }
 
 html {
   background: var(--color-bg);
+  color-scheme: dark;
 }
 
-:where(body.pf) {
-  all: unset;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+body.pf {
+  margin: 0;
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  overflow-wrap: break-word;
-}
-
-:where(.pf) :where(h1, h2, h3, p, ul, ol, li, dl, dt, dd, div, b) {
-  all: unset;
-  display: block;
-}
-
-.pf :where(h1, h2, h3, p, li, a, dt, dd) {
-  text-box: trim-both cap alphabetic;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
 }
 
 .pf a {
   color: inherit;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.pf-main {
-  display: flex;
-  flex-direction: column;
-  justify-self: center;
-  justify-items: stretch;
-  box-sizing: border-box;
-  width: min(100%, var(--layout-page-max));
-  padding: 0 var(--layout-gutter);
+.pf a:focus-visible {
+  outline: 2px solid var(--color-light-c);
+  outline-offset: 3px;
 }
 
-/* hero: eyebrow, name, text and stack 16 apart; 24 above the buttons (16 gap + 8 padding), buttons 12 apart */
+/* Top bar: one row, the same on every page of the sites. */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.app-bar__crumbs {
+  margin: 0;
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-ink-3);
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.app-bar__nav {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.app-bar__nav a {
+  text-decoration: none;
+  color: var(--color-ink-2);
+}
+
+.app-bar__nav a:hover {
+  color: var(--color-ink);
+}
+
+/* Page column. */
+.pf-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+.pf-section {
+  padding: var(--space-6) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pf-section > .pf-projects,
+.pf-section > .pf-apps {
+  margin: 0;
+}
+
+.pf-section > h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Hero. */
 .pf-hero {
+  padding: var(--space-6) 0 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 4.5rem 0 4rem;
-}
-
-.pf-hey,
-.pf-tags,
-.pf-meta,
-.pf-section h2 {
-  text-box: trim-both cap alphabetic;
-}
-
-.pf-hey {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--color-muted);
+  gap: var(--space-4);
 }
 
 .pf-hero h1 {
-  font-weight: 400;
+  margin: 0;
+  font-weight: 300;
   font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
 }
 
-.pf-role {
-  max-width: 40ch;
-  font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
-  text-wrap: pretty;
+.pf-hero__line {
+  margin: 0;
+  max-width: 36rem;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--color-ink-2);
 }
 
-.pf-actions {
+.pf-hero__actions {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  gap: var(--space-3);
 }
 
 .pf-btn {
-  padding: 0.5rem 0.875rem;
-  border: 1px solid var(--color-border);
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   text-decoration: none;
+}
+
+.pf a.pf-btn--primary {
+  color: var(--color-bg);
 }
 
 .pf-btn--primary {
-  border-color: var(--color-text);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
 }
 
-.pf-btn:focus-visible,
-.pf a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* sections: 64 apart (48 at 390), label to first item 24 (the 8 is the label's padding under it, plus the 16 gap) */
-.pf-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 0 0 4rem;
-}
-
-.pf-section h2 {
-  padding-bottom: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: var(--color-muted);
-}
-
-/* work item: 32 top and bottom, title to text 12, text to stack line 12 */
-.pf-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 2rem 0;
-}
-
-.pf-section > h2 + .pf-item {
-  padding-top: 0;
-}
-
-.pf-item:last-child {
-  padding-bottom: 0;
-}
-
-.pf-item h3,
-.pf-skill h3 {
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.pf-skill h3 {
-  font-size: 1.125rem;
-}
-
-.pf-lead,
-.pf-item p,
-.pf-skill p,
-.pf-note,
-.pf-card p {
-  max-width: 62ch;
-  color: var(--color-ink-2);
-  text-wrap: pretty;
-}
-
-.pf-meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-.pf-tags {
-  padding-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--color-muted);
-  text-wrap: pretty;
-}
-
-.pf-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 62ch;
-  color: var(--color-ink-2);
-}
-
-.pf-list > li {
-  display: block;
-  text-wrap: pretty;
-}
-
-.pf-degrees {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.pf-degrees dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-.pf-degrees > div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.pf-degrees dd {
-  font-size: 1.125rem;
-  color: var(--color-ink-2);
-}
-
-.pf-note {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-}
-
-/* skills: group label to its list 12, groups 24 apart */
-.pf-skills {
+/* Apps grid: the first thing after the hero. */
+.pf-apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem 2rem;
+  gap: var(--space-3);
 }
 
 @media (min-width: 40rem) {
-  .pf-skills {
+  .pf-apps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.pf-skill {
+.pf-app {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* hub cards: the whole card is one link (stretched link: the title link covers the card). Download links sit above it
-   (position relative, z-index 1) and are not nested in another link. Equal height per row; the action sits on the bottom. */
-.pf-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-}
-
-.pf-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.25rem;
-  border: 1px solid var(--color-border);
+  gap: var(--space-3);
+  padding: var(--space-4);
   background: var(--color-surface);
-  transition: border-color var(--fx-dur) var(--fx-ease), background-color var(--fx-dur) var(--fx-ease);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
 }
 
-.pf-card:hover {
-  border-color: var(--color-text);
-  background: oklch(0.23 0.02 275);
-}
-
-.pf-card:has(.pf-card__link:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.pf-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.pf-card h3 {
-  font-weight: 400;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.pf-card__link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.pf-card__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.pf-card__link:focus-visible {
-  outline: none;
-}
-
-.pf-card p {
+.pf-app__name {
+  margin: 0;
+  font-family: var(--font-mono);
   font-size: 0.9375rem;
+  font-weight: 400;
 }
 
-.pf-dl {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+.pf-app__line {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-2);
 }
 
-.pf-dl__label,
-.pf-card__open,
-.pf-dl a {
-  text-box: trim-both cap alphabetic;
-}
-
-.pf-dl__label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-.pf-dl a {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: 0.375rem 0.625rem;
-  border: 1px solid var(--color-border);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.pf-dl a:hover {
-  border-color: var(--color-text);
-}
-
-.pf-dl a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.pf-card__open {
+.pf-app__open {
   align-self: flex-start;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--color-text);
-  border-bottom: 1px solid var(--color-border);
+  color: var(--color-light-c);
 }
 
-.pf-card:hover .pf-card__open {
-  border-bottom-color: var(--color-text);
-}
-
-.pf-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-}
-
-.pf-section--last {
-  padding-bottom: 4rem;
-}
-
-@media (min-width: 40rem) {
-  .pf-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* an odd last card spans the row instead of standing alone */
-  .pf-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 56rem) {
-  .pf-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pf-card:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-}
-
-@media (max-width: 30rem) {
-  .pf-section {
-    padding-bottom: 3rem;
-  }
-
-  .pf-section--last {
-    padding-bottom: 3rem;
-  }
-
-  .pf-hero {
-    padding-top: 3rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-.pf-list > li { padding-left: 1rem; text-indent: -1rem; }
-.pf-list > li::before { content: "–"; display: inline-block; width: 1rem; text-indent: 0; }
-.pf-card { justify-content: flex-start; }
-.pf-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 0.75rem; padding: 0.5rem 0; }
-@media (min-width: 40rem) { .pf-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.pf .pf-shot { display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; }
-.pf-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
-.pf-shot:hover img { border-color: var(--color-text); }
-.pf-shot b { font-weight: 400; font-size: 1.125rem; }
-.pf-shot span { font-size: 0.9375rem; color: var(--color-ink-2); text-wrap: pretty; }
-.pf-shot b, .pf-shot span { text-box: trim-both cap alphabetic; }
-.pf .pf-shot--one { max-width: 30rem; }
-/* featured work: large project, three labelled rows, a separator above each project */
-.pf-feature {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.pf-feature h3 {
-  font-weight: 400;
-  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.pf-feature .pf-lead {
-  font-size: 1.125rem;
-}
-
-.pf-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+/* Work. */
+.pf-projects {
   margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-6);
 }
 
-.pf-rows > div {
+.pf-project {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
-.pf-rows dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-.pf-rows dd {
+.pf-project h3 {
   margin: 0;
-  max-width: 62ch;
-  color: var(--color-ink-2);
-  text-wrap: pretty;
-}
-
-@media (min-width: 40rem) {
-  .pf-rows > div {
-    display: grid;
-    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
-    gap: 0.75rem 1rem;
-    align-items: baseline;
-  }
-}
-
-/* the work label sits on the first separator with the section gap only */
-#work-h {
-  padding-bottom: 0;
-}
-
-/* more work: one compact row per project */
-.pf-more-h {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--color-muted);
-  text-box: trim-both cap alphabetic;
+  font-size: var(--text-h3);
+  line-height: 1.2;
 }
 
-.pf-more {
-  display: flex;
-  flex-direction: column;
-}
-
-.pf-more > li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem 1rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.pf-more__name {
-  text-box: trim-both cap alphabetic;
-  font-weight: 400;
-  font-size: 1.0625rem;
-  color: var(--color-text);
-}
-
-.pf-more__line {
-  text-box: trim-both cap alphabetic;
+.pf-project p {
+  margin: 0;
   color: var(--color-ink-2);
 }
 
-.pf-more .pf-tags {
-  padding-top: 0;
+.pf-project__meta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-3) !important;
+}
+
+.pf-project__meta a {
+  color: var(--color-light-c);
+}
+
+.pf-project__shots {
+  margin-top: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 40rem) {
-  .pf-more > li {
-    display: grid;
-    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
-    align-items: baseline;
+  .pf-project__shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* app bar links and separator (the bar itself is the shared component, unchanged) */
-.app-bar__sep {
-  text-box: trim-both cap alphabetic;
-}
-
-.app-bar__actions a {
-  color: inherit;
+.pf-project__shots a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   text-decoration: none;
 }
 
-.app-bar__actions a:hover {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.pf-project__shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
 }
 
-.pf .pf-more-h { padding-top: 3rem; }
+.pf-project__shots span {
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+}
+
+/* About and contact. */
+.pf-about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pf-about p {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--color-ink-2);
+}
+
+.pf-contact__links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.pf-contact {
+  padding-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
