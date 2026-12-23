@@ -21,7 +21,7 @@ test.describe('Content sections baseline', () => {
     await expect(page.getByRole('link', { name: /Play Game/i })).toBeVisible()
     await expect(page.locator('#featured-projects a[href*="github.com"]')).toHaveCount(0)
     await expect(page.locator('#featured-projects a[href="https://pohlazenipoteleadusi.cz/"]')).toHaveCount(1)
-    await expect(page.locator('#featured-projects a[href="https://pinkladyyachtingservices.com/"]')).toHaveCount(1)
+    await expect(page.locator('#featured-projects a[href="https://pinkladyphuket.com/"]')).toHaveCount(1)
     const ziveSkloLink = page.getByRole('link', { name: /Živé Sklo/i })
     await expect(ziveSkloLink).toHaveAttribute('href', 'https://akce.zivesklo.cz/')
     await expect(ziveSkloLink).toHaveAttribute('target', '_blank')

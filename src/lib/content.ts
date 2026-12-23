@@ -74,7 +74,7 @@ export const siteContent = {
         bullets: [
           {
             name: 'Pink Lady Yachting Services',
-            url: 'https://pinkladyyachtingservices.com/',
+            url: 'https://pinkladyphuket.com/',
             description: 'Agency platform for yacht clearance, berthing logistics, and client interface.',
           },
           {
