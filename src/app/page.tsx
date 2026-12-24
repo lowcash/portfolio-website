@@ -1,20 +1,40 @@
 import './portfolio.css'
 
 // Every app listed here answered 200 on the VPS (checked 2026-12-24). cuebridge does not answer and is left out.
-const APPS = [
-  { id: 'dj-library-sync', line: 'moves playlists, cue points and\u00a0loops between DJ\u00a0libraries' },
-  { id: 'video-editor', line: 'syncs several cameras to mastered audio and\u00a0renders the\u00a0cut' },
-  { id: 'music-fix', line: 'checks and repairs music files, files stay on\u00a0this computer' },
-  { id: 'audio-mastering', line: 'masters DJ set recordings to\u00a0a\u00a0fixed loudness, no\u00a0fades' },
-  { id: 'music-scout', line: 'finds library tracks that fit a seed playlist by\u00a0BPM and\u00a0key' },
-  { id: 'playlist-editor', line: 'read-only view of playlists and track chapters' },
-  { id: 'composer', line: 'writes beats, basslines and melodies in\u00a0the browser, with export' },
-  { id: 'dj-coach', line: 'DJ practice with lessons and scored feedback (in progress)' },
-  { id: 'breath', line: 'guided breathing rounds with a timer' },
-  { id: 'design-lab', line: 'gallery of UI effects and components' },
+const GROUPS = [
   {
-    id: 'land-of-machala',
-    line: 'living-world game in\u00a0the browser: places, people, time and\u00a03D\u00a0scenes',
+    title: 'DJ and music library',
+    apps: [
+      { id: 'dj-library-sync', line: 'moves playlists, cue points and\u00a0loops between DJ\u00a0libraries' },
+      { id: 'playlist-editor', line: 'read-only view of playlists and track chapters' },
+      { id: 'music-scout', line: 'finds library tracks that fit a seed playlist by\u00a0BPM and\u00a0key' },
+      { id: 'music-fix', line: 'checks and repairs music files, files stay on\u00a0this computer' },
+      { id: 'dj-coach', line: 'DJ practice with lessons and scored feedback (in progress)' },
+    ],
+  },
+  {
+    title: 'audio and video production',
+    apps: [
+      { id: 'composer', line: 'writes beats, basslines and melodies in\u00a0the browser, with export' },
+      { id: 'audio-mastering', line: 'masters DJ set recordings to\u00a0a\u00a0fixed loudness, no\u00a0fades' },
+      { id: 'video-editor', line: 'syncs several cameras to mastered audio and\u00a0renders the\u00a0cut' },
+    ],
+  },
+  {
+    title: 'game',
+    apps: [
+      {
+        id: 'land-of-machala',
+        line: 'living-world game in\u00a0the browser: places, people, time and\u00a03D\u00a0scenes',
+      },
+    ],
+  },
+  {
+    title: 'other',
+    apps: [
+      { id: 'breath', line: 'guided breathing rounds with a timer' },
+      { id: 'design-lab', line: 'gallery of UI effects and components' },
+    ],
   },
 ] as const
 
@@ -43,6 +63,9 @@ export default function HomePage() {
           <p className='pf-hero__line'>
             Software engineer: I take web apps, data pipelines and&nbsp;media tools from&nbsp;idea to&nbsp;production.
           </p>
+          <p className='pf-hero__degrees'>
+            Ing. and&nbsp;Bc. in&nbsp;computer graphics, VŠB – Technical University of&nbsp;Ostrava
+          </p>
           <p className='pf-hero__actions'>
             <a className='pf-btn pf-btn--primary' href='#apps'>
               apps
@@ -55,17 +78,24 @@ export default function HomePage() {
 
         <section id='apps' className='pf-section' aria-labelledby='apps-h'>
           <h2 id='apps-h'>apps</h2>
-          <ul className='pf-apps'>
-            {APPS.map((app) => (
-              <li key={app.id} className='pf-app'>
-                <h3 className='pf-app__name'>{app.id}</h3>
-                <p className='pf-app__line'>{app.line}</p>
-                <a className='pf-app__open' href={`https://${app.id}.132-226-195-7.sslip.io/`}>
-                  open&nbsp;↗
-                </a>
-              </li>
-            ))}
-          </ul>
+          {GROUPS.map((group) => (
+            <div key={group.title} className='pf-group'>
+              <h3 className='pf-group__title'>{group.title}</h3>
+              <ul className='pf-apps'>
+                {group.apps.map((app) => (
+                  <li key={app.id} className='pf-app'>
+                    <h4 className='pf-app__name'>
+                      <a className='pf-app__open' href={`https://${app.id}.132-226-195-7.sslip.io/`}>
+                        {app.id}
+                        <span aria-hidden='true'>&nbsp;↗</span>
+                      </a>
+                    </h4>
+                    <p className='pf-app__line'>{app.line}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
         <section id='work' className='pf-section' aria-labelledby='work-h'>
@@ -124,8 +154,9 @@ export default function HomePage() {
         <section className='pf-section pf-about' aria-labelledby='about-h'>
           <h2 id='about-h'>about</h2>
           <p>
-            Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms. Ing. in
-            computer graphics and augmented reality, VŠB – Technical University of Ostrava (2020).
+            Four years on&nbsp;2D web games and&nbsp;Next.js admin dashboards, three years on&nbsp;ASP.NET MVC CRM
+            platforms. Ing.&nbsp;in&nbsp;computer graphics and&nbsp;augmented reality (2020) and&nbsp;Bc.
+            in&nbsp;computer graphics and&nbsp;game development (2017), VŠB – Technical University of&nbsp;Ostrava.
           </p>
           <p>
             I build with AI agents: every task gets a&nbsp;written brief and an acceptance check before an agent touches
