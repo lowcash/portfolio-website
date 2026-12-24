@@ -5,7 +5,11 @@ import type { Person, WithContext } from 'schema-dts'
 import { APP_MANIFEST, OPEN_GRAPH_IMAGE, PERSON_PROFILE, SITE_IDENTITY } from '@/lib/site-config'
 
 export const ROOT_VIEWPORT: Viewport = {
-  themeColor: SITE_IDENTITY.themeColor,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: SITE_IDENTITY.themeColor },
+  ],
+  colorScheme: 'light dark',
   viewportFit: 'cover',
 }
 

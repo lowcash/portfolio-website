@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test'
 
-// Vertical rhythm: every section has the same top padding on the desktop layout.
+// Vertical rhythm: every group and section after the first starts the same distance below the previous one.
 test.describe('Layout rhythm (desktop)', () => {
-  test('the page sections share one padding-top', async ({ page }) => {
+  test('groups and sections share one top margin', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
     await page.waitForLoadState('load')
-    const paddings = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('main > section')).map((el) => getComputedStyle(el).paddingTop),
+    const margins = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.pf-group + .pf-group, .pf-block')).map(
+        (el) => getComputedStyle(el).marginTop,
+      ),
     )
-    expect(paddings.length).toBeGreaterThan(0)
-    expect(new Set(paddings).size).toBe(1)
+    expect(margins.length).toBeGreaterThan(0)
+    expect(new Set(margins).size).toBe(1)
   })
 })

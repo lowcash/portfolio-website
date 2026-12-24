@@ -18,12 +18,22 @@ test.describe('Automated accessibility scan', () => {
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([])
   })
 
+  test('the dark theme has no serious or critical violations', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/')
+    await page.waitForLoadState('load')
+
+    const blocking = blockingOf(await scan(page))
+
+    expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([])
+  })
+
   test('the page after jumping to the contact section has no serious or critical violations either', async ({
     page,
   }) => {
     await page.goto('/')
     await page.waitForLoadState('load')
-    await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'contact' }).click()
+    await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'Contact' }).click()
     await expect(page.locator('#contact')).toBeInViewport()
 
     const blocking = blockingOf(await scan(page))

@@ -3,37 +3,27 @@ import localFont from 'next/font/local'
 import { PERSON_JSON_LD, ROOT_METADATA, ROOT_VIEWPORT } from '@/app/site-metadata'
 import { Analytics } from '@vercel/analytics/next'
 
+import { THEME_INIT_SCRIPT } from '@/lib/theme'
+
 import { SkipToContentLink } from '@/components/ui/skip-to-content-link'
 
 import '../styles/globals.css'
 
-// Fraunces and Martian Mono, subset to Latin + Latin Extended-A (the "š" of the hero name lives in Latin Extended-A)
-// and instanced to the axes the design uses (SOFT 100 and WONK 0 baked in, wght 300-400, opsz 9-144 kept).
-// ~58 KB roman + ~16 KB mono are preloaded; the italic is a few short lines and may swap in late.
-// The regeneration commands are in docs/ARCHITECTURE.md.
-const serif = localFont({
-  src: [{ path: './fonts/fraunces-roman.woff2', style: 'normal', weight: '300 400' }],
-  variable: '--font-fraunces',
-  display: 'swap',
-  adjustFontFallback: 'Times New Roman',
-  fallback: ['Iowan Old Style', 'Palatino', 'Georgia', 'serif'],
-})
-
-const serifItalic = localFont({
-  src: [{ path: './fonts/fraunces-italic.woff2', style: 'italic', weight: '300' }],
-  variable: '--font-fraunces-italic',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: 'Times New Roman',
-  fallback: ['Iowan Old Style', 'Palatino', 'Georgia', 'serif'],
-})
-
-const mono = localFont({
-  src: [{ path: './fonts/martian-mono.woff2', style: 'normal', weight: '400 600' }],
-  variable: '--font-martian',
+// Libre Franklin, variable weight, as two subsets: Latin and Latin Extended (the "š" of the name lives in the second).
+const franklin = localFont({
+  src: './fonts/libre-franklin-latin.woff2',
+  weight: '100 900',
+  variable: '--font-franklin',
   display: 'swap',
   adjustFontFallback: false,
-  fallback: ['ui-monospace', 'SF Mono', 'Menlo', 'Consolas', 'monospace'],
+})
+
+const franklinExt = localFont({
+  src: './fonts/libre-franklin-latin-ext.woff2',
+  weight: '100 900',
+  variable: '--font-franklin-ext',
+  display: 'swap',
+  adjustFontFallback: false,
 })
 
 export const viewport = ROOT_VIEWPORT
@@ -44,8 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const enableVercelAnalytics = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.VERCEL_URL)
 
   return (
-    <html lang='en' className={`${serif.variable} ${serifItalic.variable} ${mono.variable}`}>
-      <body className='pf app-shell'>
+    // data-theme is set by the script below before React hydrates
+    <html lang='en' className={`${franklin.variable} ${franklinExt.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className='pf'>
         {/* Controls that need JavaScript are visible by default and hidden only when scripting is off */}
         <noscript>
           <style>{'.js-only{display:none}.no-js-only{display:revert}'}</style>

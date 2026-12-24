@@ -11,18 +11,19 @@ test.describe('Responsive and accessibility baseline', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
-  test('work cards stack in one column at phone and desktop widths', async ({ page }) => {
+  test('client cards stack on a phone and share a row on desktop', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('load')
-    const cards = page.locator('#work .pf-project')
+    const cards = page.locator('#work .pf-client')
     await expect(cards).toHaveCount(3)
 
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 844 })
-      const first = await cards.nth(0).boundingBox()
-      const second = await cards.nth(1).boundingBox()
-      expect(second?.y ?? 0, `width ${width}`).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0) - 1)
-    }
+    await page.setViewportSize({ width: 390, height: 844 })
+    const first = await cards.nth(0).boundingBox()
+    const second = await cards.nth(1).boundingBox()
+    expect(second?.y ?? 0).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0) - 1)
+
+    await page.setViewportSize({ width: 1280, height: 844 })
+    expect((await cards.nth(1).boundingBox())?.y).toBe((await cards.nth(0).boundingBox())?.y)
   })
 
   test('skip link targets the main content landmark', async ({ page }) => {

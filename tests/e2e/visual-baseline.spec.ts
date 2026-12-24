@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 /**
- * Local-only visual regression net for the one-page home (mockup 2026-12-23). Snapshots are platform specific, so CI skips it.
+ * Local-only visual regression net for the one-page home (mockup 2026-12-24). Snapshots are platform specific, so CI skips it.
  * Update intentionally with: pnpm exec playwright test visual-baseline --update-snapshots
  */
 const SECTION_IDS = ['top', 'apps', 'work', 'contact'] as const
@@ -20,8 +20,14 @@ test.describe('Visual baseline', () => {
 
   for (const sectionId of SECTION_IDS) {
     test(`section ${sectionId}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: 'dark' })
       await page.goto('/')
       await page.waitForLoadState('load')
+      await page.evaluate(async () => {
+        const images = Array.from(document.images)
+        images.forEach((img) => (img.loading = 'eager'))
+        await Promise.all(images.map((img) => img.decode()))
+      })
       await page.addStyleTag({ content: FREEZE_CSS })
 
       await page.evaluate((id) => {

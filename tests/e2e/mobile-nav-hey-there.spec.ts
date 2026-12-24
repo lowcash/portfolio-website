@@ -10,13 +10,13 @@ test.describe('Phone app bar', () => {
 
   test('the app bar links are visible on a phone', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'main' })
-    await expect(nav.getByRole('link', { name: 'apps' })).toBeVisible()
-    await expect(nav.getByRole('link', { name: 'work' })).toBeVisible()
-    await expect(nav.getByRole('link', { name: 'contact' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Apps' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Work' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Contact' })).toBeVisible()
   })
 
   test('tapping contact scrolls to the contact section', async ({ page }) => {
-    await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'contact' }).click()
+    await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'Contact' }).click()
     await expect(page.locator('#contact')).toBeInViewport()
   })
 })

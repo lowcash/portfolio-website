@@ -1,186 +1,229 @@
+import { formatTypography } from '@/lib/prevent-widows'
+
+import { ResearchDiagram } from '@/components/features/research-diagram'
+import { ThemeToggle } from '@/components/features/theme-toggle'
+
 import './portfolio.css'
 
+type App = { id: string; name: string; line: string; wide?: boolean }
+
 // Every app listed here answered 200 on the VPS (checked 2026-12-24). cuebridge does not answer and is left out.
-const GROUPS = [
+const appUrl = (id: string) => `https://${id}.132-226-195-7.sslip.io/`
+
+const LIBRARY: App[] = [
   {
-    title: 'DJ and music library',
-    apps: [
-      { id: 'dj-library-sync', line: 'moves playlists, cue points and\u00a0loops between DJ\u00a0libraries' },
-      { id: 'playlist-editor', line: 'read-only view of playlists and track chapters' },
-      { id: 'music-scout', line: 'finds library tracks that fit a seed playlist by\u00a0BPM and\u00a0key' },
-      { id: 'music-fix', line: 'checks and repairs music files, files stay on\u00a0this computer' },
-      { id: 'dj-coach', line: 'DJ practice with lessons and scored feedback (in progress)' },
-    ],
+    id: 'dj-library-sync',
+    name: 'DJ Library Sync',
+    line: 'Moves playlists, cue points and loops between DJ libraries.',
+    wide: true,
+  },
+  { id: 'music-fix', name: 'Music Fix', line: 'Checks and repairs music files on your own computer.' },
+  { id: 'playlist-editor', name: 'Playlist Editor', line: 'Shows playlists and track chapters, read-only.' },
+  { id: 'music-scout', name: 'Music Scout', line: 'Finds tracks that fit a seed playlist by BPM and key.' },
+  { id: 'dj-coach', name: 'DJ Coach', line: 'DJ lessons with scored feedback. In progress.' },
+]
+
+const PRODUCTION: App[] = [
+  { id: 'composer', name: 'Composer', line: 'Writes beats, basslines and melodies, with export.' },
+  { id: 'audio-mastering', name: 'Audio Mastering', line: 'Masters DJ set recordings to a fixed loudness.' },
+  { id: 'video-editor', name: 'Video Editor', line: 'Syncs several cameras to the audio and renders the cut.' },
+]
+
+const OTHER: App[] = [
+  { id: 'breath', name: 'Breath', line: 'Guided breathing rounds with a timer.' },
+  { id: 'design-lab', name: 'Design Lab', line: 'Gallery of UI effects and components.' },
+]
+
+const CLIENTS = [
+  {
+    name: 'Pink Lady Yachting',
+    line: 'Yacht service',
+    href: 'https://pinkladyphuket.com/',
+    shot: 'pink-lady-yachting',
   },
   {
-    title: 'audio and video production',
-    apps: [
-      { id: 'composer', line: 'writes beats, basslines and melodies in\u00a0the browser, with export' },
-      { id: 'audio-mastering', line: 'masters DJ set recordings to\u00a0a\u00a0fixed loudness, no\u00a0fades' },
-      { id: 'video-editor', line: 'syncs several cameras to mastered audio and\u00a0renders the\u00a0cut' },
-    ],
+    name: 'Pohlazení po těle a duši',
+    line: 'Therapy studio',
+    href: 'https://pohlazenipoteleadusi.cz/',
+    shot: 'pohlazeni-po-tele-a-dusi',
+    lang: 'cs',
   },
   {
-    title: 'game',
-    apps: [
-      {
-        id: 'land-of-machala',
-        line: 'living-world game in\u00a0the browser: places, people, time and\u00a03D\u00a0scenes',
-      },
-    ],
+    name: 'Živé Sklo',
+    line: 'Glassblowing studio',
+    href: 'https://akce.zivesklo.cz/',
+    shot: 'zivesklo',
+    lang: 'cs',
   },
-  {
-    title: 'other',
-    apps: [
-      { id: 'breath', line: 'guided breathing rounds with a timer' },
-      { id: 'design-lab', line: 'gallery of UI effects and components' },
-    ],
-  },
-] as const
+]
+
+function AppCard({ app }: { app: App }) {
+  return (
+    <li className={app.wide ? 'pf-card pf-app pf-card--wide' : 'pf-card pf-app'}>
+      <div className='pf-plate pf-plate--app'>
+        <img src={`/work/apps/${app.id}.webp`} alt={`${app.name} screen`} width={640} height={400} loading='lazy' />
+      </div>
+      <h3>
+        <a href={appUrl(app.id)}>{app.name}</a>
+      </h3>
+      <p>{formatTypography(app.line)}</p>
+    </li>
+  )
+}
 
 export default function HomePage() {
   return (
-    <>
-      <header id='top' className='app-bar'>
-        <nav className='app-bar__crumbs' aria-label='breadcrumb'>
-          {/* href='#' : the sticky app bar is already in view at the top, so '#top' would not scroll */}
-          <a href='#'>lowcash.dev</a>
-          <span className='app-bar__sep' aria-hidden='true'>
-            /
-          </span>
-          <span aria-current='page'>home</span>
-        </nav>
-        <nav className='app-bar__nav' aria-label='main'>
-          <a href='#apps'>apps</a>
-          <a href='#work'>work</a>
-          <a href='#contact'>contact</a>
-        </nav>
-      </header>
+    <div className='pf-frame'>
+      <nav id='top' className='pf-bar' aria-label='main'>
+        <a href='#apps'>Apps</a>
+        <a href='#work'>Work</a>
+        <a href='#about'>About</a>
+        <a href='#contact'>Contact</a>
+        <ThemeToggle />
+      </nav>
 
-      <main id='main-content' className='pf-page'>
-        <section className='pf-hero' aria-labelledby='hero-h'>
-          <h1 id='hero-h'>Lukáš Machala</h1>
-          <p className='pf-hero__line'>
-            Software engineer: I take web apps, data pipelines and&nbsp;media tools from&nbsp;idea to&nbsp;production.
+      <main id='main-content'>
+        <header className='pf-grid pf-hero'>
+          <h1>Lukáš Machala</h1>
+          <p>
+            {formatTypography('Software engineer. I build web apps, data pipelines, and tools for audio and video.')}
           </p>
-          <p className='pf-hero__degrees'>
-            Ing. and&nbsp;Bc. in&nbsp;computer graphics, VŠB – Technical University of&nbsp;Ostrava
-          </p>
-          <p className='pf-hero__actions'>
-            <a className='pf-btn pf-btn--primary' href='#apps'>
-              apps
-            </a>
-            <a className='pf-btn' href='#contact'>
-              contact
-            </a>
-          </p>
-        </section>
+        </header>
 
-        <section id='apps' className='pf-section' aria-labelledby='apps-h'>
-          <h2 id='apps-h'>apps</h2>
-          {GROUPS.map((group) => (
-            <div key={group.title} className='pf-group'>
-              <h3 className='pf-group__title'>{group.title}</h3>
-              <ul className='pf-apps'>
-                {group.apps.map((app) => (
-                  <li key={app.id} className={app.id === 'land-of-machala' ? 'pf-app pf-app--wide' : 'pf-app'}>
-                    <img
-                      className='pf-app__shot'
-                      src={`/work/apps/${app.id}.webp`}
-                      alt={`${app.id} screen`}
-                      width={640}
-                      height={400}
-                      loading='lazy'
-                    />
-                    <h4 className='pf-app__name'>
-                      <a className='pf-app__open' href={`https://${app.id}.132-226-195-7.sslip.io/`}>
-                        {app.id}
-                        <span aria-hidden='true'>&nbsp;↗</span>
-                      </a>
-                    </h4>
-                    <p className='pf-app__line'>{app.line}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        <section id='work' className='pf-section' aria-labelledby='work-h'>
-          <h2 id='work-h'>work</h2>
-          <ul className='pf-projects'>
-            <li className='pf-project'>
-              <h3>Client websites</h3>
-              <p>
-                Booking and&nbsp;information sites for&nbsp;a&nbsp;yacht service, a&nbsp;therapy studio
-                and&nbsp;a&nbsp;glassblowing studio.
-              </p>
-              <p className='pf-project__meta'>TypeScript · Next.js · Tailwind CSS · PostgreSQL</p>
-              <div className='pf-project__shots'>
-                <a href='https://pinkladyphuket.com/'>
+        <div id='apps'>
+          <section className='pf-group' aria-labelledby='g-world'>
+            <h2 id='g-world'>World simulation</h2>
+            <ul className='pf-grid'>
+              <li className='pf-app pf-lead'>
+                <div className='pf-plate'>
                   <img
-                    src='/work/pink-lady-yachting.webp'
-                    alt='Pink Lady Yachting home page'
+                    src='/work/apps/land-of-machala.webp'
+                    srcSet='/work/apps/land-of-machala-1240.webp 1240w, /work/apps/land-of-machala.webp 2480w'
+                    // on a phone the square crop shows the picture about 185vw wide
+                    sizes='(max-width: 760px) 185vw, 66vw'
+                    alt='A villager on a lane in front of timber-framed houses'
+                    width={2480}
+                    height={1350}
+                    fetchPriority='high'
+                  />
+                </div>
+                <div>
+                  <h3>
+                    <a href={appUrl('land-of-machala')}>Land of Machala</a>
+                  </h3>
+                  <p>
+                    {formatTypography(
+                      'A photorealistic world environment and simulation in the browser: places, people and time.',
+                    )}
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section className='pf-group pf-group--library' aria-labelledby='g-library'>
+            <h2 id='g-library'>DJ and music library</h2>
+            <ul className='pf-grid'>
+              {LIBRARY.map((app) => (
+                <AppCard key={app.id} app={app} />
+              ))}
+            </ul>
+          </section>
+
+          <section className='pf-group pf-group--production' aria-labelledby='g-production'>
+            <h2 id='g-production'>Audio and video production</h2>
+            <ul className='pf-grid'>
+              {PRODUCTION.map((app) => (
+                <AppCard key={app.id} app={app} />
+              ))}
+            </ul>
+          </section>
+
+          <section className='pf-group pf-group--other' aria-labelledby='g-other'>
+            <h2 id='g-other'>Research and other</h2>
+            <ul className='pf-grid'>
+              <li className='pf-card'>
+                <div className='pf-plate'>
+                  <ResearchDiagram />
+                </div>
+                <h3>Trading research</h3>
+                <p>
+                  {formatTypography('Python lab that tests crypto market hypotheses. Research only, no live trading.')}
+                </p>
+              </li>
+              {OTHER.map((app) => (
+                <AppCard key={app.id} app={app} />
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section id='work' className='pf-block' aria-labelledby='work-h'>
+          <h2 id='work-h'>Work</h2>
+          <ul className='pf-grid'>
+            {CLIENTS.map((client) => (
+              <li key={client.href} className='pf-card pf-client'>
+                <div className='pf-plate'>
+                  <img
+                    src={`/work/${client.shot}.webp`}
+                    alt={`${client.name} home page`}
                     width={960}
                     height={600}
+                    loading='lazy'
                   />
-                  <span>Pink Lady Yachting</span>
-                </a>
-                <a href='https://pohlazenipoteleadusi.cz/'>
-                  <img
-                    src='/work/pohlazeni-po-tele-a-dusi.webp'
-                    alt='Pohlazení po těle a duši home page'
-                    width={960}
-                    height={600}
-                  />
-                  <span>Pohlazení po těle a duši</span>
-                </a>
-                <a href='https://akce.zivesklo.cz/'>
-                  <img src='/work/zivesklo.webp' alt='Živé Sklo home page' width={960} height={600} />
-                  <span>Živé Sklo</span>
-                </a>
-              </div>
-            </li>
-            <li className='pf-project'>
-              <h3>Quantitative trading engine</h3>
-              <p>Event-driven framework for&nbsp;crypto market data, feature engineering and&nbsp;backtesting.</p>
-              <p className='pf-project__meta'>Python · data pipelines · time-series · machine learning</p>
-            </li>
-            <li className='pf-project'>
-              <h3>Collaborative AR system</h3>
-              <p>
-                Video-based spatial tracking and annotation sync for several users, on optical flow. Master&apos;s
-                thesis.
-              </p>
-              <p className='pf-project__meta'>
-                C++ · OpenCV · OpenGL · <a href='https://youtu.be/8PpEFLIw7TY'>demo video</a>
-              </p>
-            </li>
+                </div>
+                <h3>
+                  <a href={client.href} lang={client.lang}>
+                    {client.name}
+                  </a>
+                </h3>
+                <p>{client.line}</p>
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section className='pf-section pf-about' aria-labelledby='about-h'>
-          <h2 id='about-h'>about</h2>
+        <section id='about' className='pf-grid pf-block pf-about' aria-labelledby='about-h'>
+          <h2 id='about-h'>About</h2>
           <p>
-            Four years on&nbsp;2D web games and&nbsp;Next.js admin dashboards, three years on&nbsp;ASP.NET MVC CRM
-            platforms. Ing.&nbsp;in&nbsp;computer graphics and&nbsp;augmented reality (2020) and&nbsp;Bc.
-            in&nbsp;computer graphics and&nbsp;game development (2017), VŠB – Technical University of&nbsp;Ostrava.
+            {formatTypography(
+              'Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms.',
+            )}
           </p>
           <p>
-            I build with AI agents: every task gets a&nbsp;written brief and an acceptance check before an agent touches
-            the code. Off duty I mix drum &amp; bass on <a href='https://youtube.com/@ltdlowcash'>lowcash</a>.
+            {formatTypography(
+              'I also study quantitative trading and build research systems for it: market data collection, cost models and backtests. Each hypothesis is written down before it is tested, and rejected ones stay on record.',
+            )}
+          </p>
+          <p>
+            {formatTypography(
+              'I build with AI agents: every task gets a written brief and an acceptance check before an agent touches the code. Off duty I mix drum & bass as ',
+            )}
+            <a href='https://youtube.com/@ltdlowcash'>lowcash</a>.
+          </p>
+          <p className='pf-about__edu'>
+            {formatTypography(
+              'Studied computer graphics at VŠB – Technical University of Ostrava (Bc. 2017, Ing. 2020). Thesis: a collaborative AR system in C++ and OpenCV, ',
+            )}
+            <a href='https://youtu.be/8PpEFLIw7TY'>demo video</a>.
           </p>
         </section>
 
-        <section id='contact' className='pf-section pf-contact' aria-labelledby='contact-h'>
-          <h2 id='contact-h'>contact</h2>
-          <p className='pf-contact__links'>
-            <a href='mailto:lukas.lowcash@gmail.com'>lukas.lowcash@gmail.com</a>
-            <a href='https://github.com/lowcash'>GitHub</a>
-            <a href='https://linkedin.com/in/lukáš-machala-00549114a'>LinkedIn</a>
-          </p>
+        <section id='contact' className='pf-block pf-contact' aria-labelledby='contact-h'>
+          <h2 id='contact-h'>Contact</h2>
+          <div className='pf-grid pf-contact__row'>
+            <p>
+              <a className='pf-mail' href='mailto:lukas.lowcash@gmail.com'>
+                lukas.lowcash@gmail.com
+              </a>
+            </p>
+            <p className='pf-contact__links'>
+              <a href='https://github.com/lowcash'>GitHub</a>
+              <a href='https://linkedin.com/in/lukáš-machala-00549114a'>LinkedIn</a>
+            </p>
+          </div>
         </section>
       </main>
-    </>
+    </div>
   )
 }

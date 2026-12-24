@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 test.describe('Hero text contrast (desktop)', () => {
   test('the hero heading is light on the dark page', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
+    await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/')
     await page.waitForLoadState('load')
     const colours = await page.evaluate(() => {

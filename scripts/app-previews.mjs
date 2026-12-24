@@ -2,14 +2,15 @@
 // Captures a preview image for every app card on the home page, with each app doing its job on synthetic demo data.
 // Media is generated with ffmpeg in a temp folder, which is removed afterwards; no personal file is read.
 // Sibling repos next to this one are only read: dj-library-sync (the desktop app page with its fake bridge),
-// music-fix (its CLI output) and land-of-machala-engine (copied to the temp folder and served from there).
+// music-fix (its CLI output). land-of-machala is not captured here: its picture (2480x1350 and 1240x675 webp) is a scene
+// of a local engine run with the player character shown, taken by hand.
 // Images are 640x400 webp (under 60 KB) in public/work/apps/. A failed capture removes the old image.
 // Needs Google Chrome, ffmpeg and cwebp. Usage: node scripts/app-previews.mjs [id ...]
 // KEEP_PNG=<dir> also saves the full-size screenshots there, for checking.
 // Apps are captured in the dark theme; they all follow the system colour scheme.
-import { execFile, spawn } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { cp, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
@@ -261,45 +262,6 @@ const APPS = {
       await page.mouse.move(640, 400)
       await page.mouse.wheel(0, 640)
       await page.waitForTimeout(800)
-    },
-  },
-
-  // The hosted game asks for a token. A throwaway copy of the engine runs here with a random token of its own.
-  'land-of-machala': {
-    async drive(page, dir, defer) {
-      const source = path.join(repos, 'land-of-machala-engine')
-      const copy = path.join(dir, 'engine')
-      const skip = new Set(['node_modules', 'tmp', 'history', '.git', '.local', '.env', 'docs'])
-      await cp(source, copy, {
-        recursive: true,
-        filter: (from) => !skip.has(path.relative(source, from).split(path.sep)[0]),
-      })
-      await symlink(path.join(source, 'node_modules'), path.join(copy, 'node_modules'))
-      const token = randomBytes(24).toString('hex')
-      const port = 5600 + Math.floor(Math.random() * 300)
-      const server = spawn(process.execPath, ['server/http/dev.js'], {
-        cwd: copy,
-        env: { PATH: process.env.PATH, HOME: dir, ADMIN_TOKEN: token, PORT: String(port) },
-        stdio: 'ignore',
-      })
-      defer(() => server.kill())
-      const url = `http://127.0.0.1:${port}/`
-      for (let i = 0; ; i += 1) {
-        try {
-          await fetch(url)
-          break
-        } catch (error) {
-          if (i > 100) throw error
-          await new Promise((resolve) => setTimeout(resolve, 200))
-        }
-      }
-      await page.goto(url)
-      await page.locator('#login-token').fill(token)
-      await page.locator('#login-token').press('Enter')
-      // the game opens on the map; the frame holds the view switch
-      await page.waitForTimeout(3000)
-      await page.frameLocator('iframe').getByText('scene', { exact: true }).click()
-      await page.waitForTimeout(15000)
     },
   },
 

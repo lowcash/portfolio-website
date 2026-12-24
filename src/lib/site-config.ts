@@ -51,7 +51,7 @@ const SITE_CONFIG = {
     category: 'technology',
     language: 'en',
     locale: 'en_US',
-    themeColor: '#0a0c12',
+    themeColor: '#101214',
   },
   person: {
     name: 'Lukáš Machala',

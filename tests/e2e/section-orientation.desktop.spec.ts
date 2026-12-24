@@ -8,7 +8,7 @@ test.describe('Section order (desktop)', () => {
     await page.waitForLoadState('load')
     const tops = await page.evaluate(() =>
       ['apps', 'work', 'about', 'contact'].map((id) => {
-        const el = document.getElementById(id) ?? document.querySelector('.pf-about')
+        const el = document.getElementById(id)
         return el ? el.getBoundingClientRect().top + window.scrollY : -1
       }),
     )
