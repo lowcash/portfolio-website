@@ -35,7 +35,7 @@ test.describe('Content sections baseline', () => {
   test('the about section keeps the background and the agent-work paragraph', async ({ page }) => {
     const about = page.locator('.pf-about')
     await expect(about.getByRole('heading', { name: 'about' })).toBeVisible()
-    await expect(about.getByText(/Four years on 2D web games/)).toBeVisible()
+    await expect(about.getByText(/Four years\s+on\s+2D\s+web\s+games/)).toBeVisible()
     await expect(about.getByText(/I build with AI agents/)).toBeVisible()
   })
 })
