@@ -6,6 +6,7 @@
 // Images are 640x400 webp (under 60 KB) in public/work/apps/. A failed capture removes the old image.
 // Needs Google Chrome, ffmpeg and cwebp. Usage: node scripts/app-previews.mjs [id ...]
 // KEEP_PNG=<dir> also saves the full-size screenshots there, for checking.
+// Apps are captured in the dark theme; they all follow the system colour scheme.
 import { execFile, spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { cp, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
@@ -334,7 +335,10 @@ async function main() {
       const dir = path.join(tmpDir, id)
       await mkdir(dir)
       const cleanups = []
-      const context = await browser.newContext({ viewport: app.viewport ?? { width: 1280, height: 800 } })
+      const context = await browser.newContext({
+        viewport: app.viewport ?? { width: 1280, height: 800 },
+        colorScheme: 'dark',
+      })
       const page = await context.newPage()
       page.setDefaultTimeout(60000)
       const pngPath = path.join(dir, 'shot.png')
