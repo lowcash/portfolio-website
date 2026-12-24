@@ -83,7 +83,15 @@ export default function HomePage() {
               <h3 className='pf-group__title'>{group.title}</h3>
               <ul className='pf-apps'>
                 {group.apps.map((app) => (
-                  <li key={app.id} className='pf-app'>
+                  <li key={app.id} className={app.id === 'land-of-machala' ? 'pf-app pf-app--wide' : 'pf-app'}>
+                    <img
+                      className='pf-app__shot'
+                      src={`/work/apps/${app.id}.webp`}
+                      alt={`${app.id} screen`}
+                      width={640}
+                      height={400}
+                      loading='lazy'
+                    />
                     <h4 className='pf-app__name'>
                       <a className='pf-app__open' href={`https://${app.id}.132-226-195-7.sslip.io/`}>
                         {app.id}

@@ -204,6 +204,21 @@ body.pf {
   border-radius: var(--radius-xs);
 }
 
+.pf-app__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 400;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+}
+
+/* The land-of-machala card takes the full grid width. */
+.pf-app--wide {
+  grid-column: 1 / -1;
+}
+
 .pf-app__name {
   margin: 0;
   line-height: 1.3;
