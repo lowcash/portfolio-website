@@ -167,7 +167,7 @@ export const siteContent = {
       before: 'When not writing software, I mix drum & bass sets',
       link: {
         label: 'Lowcash',
-        href: 'https://youtube.com/@ltdlowcash',
+        href: 'https://www.youtube.com/@LTDLowcash',
       },
       after: '.',
     },

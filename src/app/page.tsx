@@ -192,7 +192,7 @@ export default function HomePage() {
             </p>
             <p>
               {formatTypography('Off duty: drum & bass as ')}
-              <a href='https://youtube.com/@ltdlowcash'>lowcash</a>
+              <a href='https://www.youtube.com/@LTDLowcash'>lowcash</a>
             </p>
           </div>
         </section>

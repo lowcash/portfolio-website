@@ -51,7 +51,7 @@ test.describe('Content sections baseline', () => {
     )
     await expect(about.getByRole('link', { name: 'lowcash' })).toHaveAttribute(
       'href',
-      'https://youtube.com/@ltdlowcash',
+      'https://www.youtube.com/@LTDLowcash',
     )
     await expect(about).not.toContainText(/quantitative|AI agents|hypothesis|backtest/i)
 
