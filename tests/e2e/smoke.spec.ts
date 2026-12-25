@@ -20,7 +20,7 @@ test.describe('Portfolio smoke baseline', () => {
   test('hero shows the name and the one-line summary', async ({ page }) => {
     const hero = page.locator('.pf-hero')
     await expect(hero.getByRole('heading', { level: 1, name: 'Lukáš Machala' })).toBeVisible()
-    await expect(hero.getByText(/Software\sengineer\.\sI\sbuild\sweb\sapps,\sdata\spipelines/)).toBeVisible()
+    await expect(hero.getByText(/Software\sengineer:\sweb\sapps,\sdata\spipelines/)).toBeVisible()
   })
 
   test('the apps list has eleven entries, each with an open link to its VPS address', async ({ page }) => {

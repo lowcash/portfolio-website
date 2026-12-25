@@ -24,20 +24,47 @@ test.describe('Content sections baseline', () => {
     }
   })
 
-  test('the world simulation is described as such, not as a game', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'World simulation' })).toBeVisible()
-    await expect(page.getByText(/photorealistic\sworld\senvironment\sand\ssimulation/)).toBeVisible()
-    await expect(page.locator('#apps')).not.toContainText(/\bgame\b/i)
+  test('the hero states the role without a first-person claim', async ({ page }) => {
+    await expect(page.locator('.pf-hero p')).toHaveText(
+      /Software\sengineer:\sweb\sapps,\sdata\spipelines,\stools\sfor\saudio\sand\svideo$/,
+    )
   })
 
-  test('the about section keeps the background, the thesis and the agent-work paragraph', async ({ page }) => {
+  test('Land of Machala is a plain card with no section heading and no simulation claim', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'World simulation' })).toHaveCount(0)
+    await expect(page.locator('#apps').getByRole('link', { name: 'Land of Machala' })).toBeVisible()
+    await expect(page.getByText(/A\sphotorealistic\svillage\sto\swalk\saround\sin\sthe\sbrowser/)).toBeVisible()
+    await expect(page.locator('#apps')).not.toContainText(/\bgame\b|simulation|\bworld\b/i)
+  })
+
+  test('the about section has three equal columns with the agreed copy only', async ({ page }) => {
     const about = page.locator('#about')
     await expect(about.getByRole('heading', { name: 'About' })).toBeVisible()
+    const paragraphs = about.locator('p')
+    await expect(paragraphs).toHaveCount(3)
     await expect(about.getByText(/Four\syears\son\s2D\sweb\sgames/)).toBeVisible()
-    await expect(about.getByText(/I\sbuild\swith\sAI\sagents/)).toBeVisible()
+    await expect(about.getByText(/Computer\sgraphics\sat\sVŠB/)).toBeVisible()
+    await expect(about.getByText(/Off\sduty:\sdrum\s&\sbass\sas/)).toBeVisible()
     await expect(about.getByRole('link', { name: 'demo video' })).toHaveAttribute(
       'href',
       'https://youtu.be/8PpEFLIw7TY',
     )
+    await expect(about.getByRole('link', { name: 'lowcash' })).toHaveAttribute(
+      'href',
+      'https://youtube.com/@ltdlowcash',
+    )
+    await expect(about).not.toContainText(/quantitative|AI agents|hypothesis|backtest/i)
+
+    const boxes = await paragraphs.evaluateAll((els) =>
+      els.map((el) => {
+        const cs = getComputedStyle(el)
+        const r = el.getBoundingClientRect()
+        return { top: Math.round(r.top), left: Math.round(r.left), size: cs.fontSize, color: cs.color }
+      }),
+    )
+    expect(new Set(boxes.map((b) => b.top)).size).toBe(1)
+    expect(new Set(boxes.map((b) => b.size)).size).toBe(1)
+    expect(new Set(boxes.map((b) => b.color)).size).toBe(1)
+    expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(3)
   })
 })

@@ -290,7 +290,7 @@ body.pf {
   font-weight: 500;
 }
 
-/* The world simulation: picture on two columns, text beside it. */
+/* Land of Machala: picture on two columns, text beside it. */
 .pf-lead {
   position: relative;
   grid-column: 1 / -1;
@@ -317,28 +317,9 @@ body.pf {
   font-size: 19px;
 }
 
-/* About and contact. */
-.pf-about {
+/* About: the heading, then three equal columns (stacked on a phone; text blocks sit 16px apart there). */
+.pf-block.pf-about .pf-grid {
   row-gap: 16px;
-}
-
-.pf-about h2,
-.pf-about__edu {
-  grid-column: 1 / -1;
-}
-
-.pf-about h2 {
-  margin: 0;
-}
-
-.pf-about p {
-  max-width: 36em;
-}
-
-.pf-about .pf-about__edu {
-  max-width: none;
-  color: var(--pf-soft);
-  font-size: 15px;
 }
 
 .pf-contact {

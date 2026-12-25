@@ -85,14 +85,11 @@ export default function HomePage() {
       <main id='main-content'>
         <header className='pf-grid pf-hero'>
           <h1>Lukáš Machala</h1>
-          <p>
-            {formatTypography('Software engineer. I build web apps, data pipelines, and tools for audio and video.')}
-          </p>
+          <p>{formatTypography('Software engineer: web apps, data pipelines, tools for audio and video')}</p>
         </header>
 
         <div id='apps'>
-          <section className='pf-group' aria-labelledby='g-world'>
-            <h2 id='g-world'>World simulation</h2>
+          <section className='pf-group' aria-label='Land of Machala'>
             <ul className='pf-grid'>
               <li className='pf-app pf-lead'>
                 <div className='pf-plate'>
@@ -111,11 +108,7 @@ export default function HomePage() {
                   <h3>
                     <a href={appUrl('land-of-machala')}>Land of Machala</a>
                   </h3>
-                  <p>
-                    {formatTypography(
-                      'A photorealistic world environment and simulation in the browser: places, people and time.',
-                    )}
-                  </p>
+                  <p>{formatTypography('A photorealistic village to walk around in the browser')}</p>
                 </div>
               </li>
             </ul>
@@ -183,30 +176,25 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <section id='about' className='pf-grid pf-block pf-about' aria-labelledby='about-h'>
+        <section id='about' className='pf-block pf-about' aria-labelledby='about-h'>
           <h2 id='about-h'>About</h2>
-          <p>
-            {formatTypography(
-              'Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms.',
-            )}
-          </p>
-          <p>
-            {formatTypography(
-              'I also study quantitative trading and build research systems for it: market data collection, cost models and backtests. Each hypothesis is written down before it is tested, and rejected ones stay on record.',
-            )}
-          </p>
-          <p>
-            {formatTypography(
-              'I build with AI agents: every task gets a written brief and an acceptance check before an agent touches the code. Off duty I mix drum & bass as ',
-            )}
-            <a href='https://youtube.com/@ltdlowcash'>lowcash</a>.
-          </p>
-          <p className='pf-about__edu'>
-            {formatTypography(
-              'Studied computer graphics at VŠB – Technical University of Ostrava (Bc. 2017, Ing. 2020). Thesis: a collaborative AR system in C++ and OpenCV, ',
-            )}
-            <a href='https://youtu.be/8PpEFLIw7TY'>demo video</a>.
-          </p>
+          <div className='pf-grid'>
+            <p>
+              {formatTypography(
+                'Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms',
+              )}
+            </p>
+            <p>
+              {formatTypography(
+                'Computer graphics at VŠB – Technical University of Ostrava (Bc. 2017, Ing. 2020). Thesis: a collaborative AR system in C++ and OpenCV, ',
+              )}
+              <a href='https://youtu.be/8PpEFLIw7TY'>demo video</a>
+            </p>
+            <p>
+              {formatTypography('Off duty: drum & bass as ')}
+              <a href='https://youtube.com/@ltdlowcash'>lowcash</a>
+            </p>
+          </div>
         </section>
 
         <section id='contact' className='pf-block pf-contact' aria-labelledby='contact-h'>
