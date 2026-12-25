@@ -438,6 +438,11 @@ body.pf {
   border-top: 1px solid var(--pf-rule);
 }
 
+/* An odd fact count leaves no hole: the last one takes the whole row. */
+.pf-facts > div:nth-child(3):last-child {
+  grid-column: 1 / -1;
+}
+
 .pf-facts h3 {
   color: var(--pf-soft);
   font-size: 16px;

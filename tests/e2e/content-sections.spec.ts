@@ -37,29 +37,28 @@ test.describe('Content sections baseline', () => {
     await expect(page.locator('#apps')).not.toContainText(/\bgame\b|simulation|\bworld\b/i)
   })
 
-  test('the about section separates work, education, thesis project and music', async ({ page }) => {
+  test('the about section separates work, education and thesis project', async ({ page }) => {
     const about = page.locator('#about')
     await expect(about.getByRole('heading', { level: 2, name: 'About' })).toBeVisible()
-    await expect(about.getByRole('heading', { level: 3 })).toHaveText(['Work', 'Education', 'Thesis project', 'Music'])
+    await expect(about.getByRole('heading', { level: 3 })).toHaveText(['Work', 'Education', 'Thesis project'])
 
     const paragraphs = about.locator('p')
     await expect(paragraphs).toHaveText([
       /Four\syears\son\s2D\sweb\sgames.*CRM\splatforms$/,
       /Computer\sgraphics\sat\sVŠB.*\(Bc\.\s2017,\sIng\.\s2020\)$/,
       /collaborative\sAR\ssystem\sin\sC\+\+\sand\sOpenCV,\sdemo\svideo$/,
-      /Off\sduty:\sdrum\s&\sbass\sas\slowcash$/,
     ])
     await expect(about.getByRole('link', { name: 'demo video' })).toHaveAttribute(
       'href',
       'https://youtu.be/8PpEFLIw7TY',
     )
-    await expect(about.getByRole('link', { name: 'lowcash' })).toHaveAttribute(
+    await expect(page.locator('#contact').getByRole('link', { name: 'lowcash on YouTube' })).toHaveAttribute(
       'href',
       'https://www.youtube.com/@LTDLowcash',
     )
     await expect(about).not.toContainText(/quantitative|AI agents|hypothesis|backtest/i)
 
-    // two even columns, one type size and colour
+    // two columns with the last fact spanning both, one type size and colour
     const boxes = await about.locator('.pf-facts > div').evaluateAll((els) =>
       els.map((el) => {
         const cs = getComputedStyle(el.querySelector('p')!)

@@ -220,19 +220,13 @@ export default function HomePage() {
                 <a href='https://youtu.be/8PpEFLIw7TY'>{'demo\u00A0video'}</a>
               </p>
             </div>
-            <div data-r>
-              <h3>Music</h3>
-              <p>
-                {formatTypography('Off duty: drum & bass as ')}
-                <a href='https://www.youtube.com/@LTDLowcash'>lowcash</a>
-              </p>
-            </div>
           </div>
         </Section>
 
         <Section id='contact' heading='Contact' kind='contact'>
           <p className='pf-links'>
             <a href='https://github.com/lowcash'>GitHub</a>
+            <a href='https://www.youtube.com/@LTDLowcash'>lowcash on YouTube</a>
           </p>
           <p className='pf-mailrow' data-r>
             <a className='pf-mail' href='mailto:lukas.lowcash@gmail.com'>

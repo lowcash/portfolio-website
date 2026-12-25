@@ -12,10 +12,10 @@ describe('sectionInView', () => {
   })
 
   it('switches when a section passes the line', () => {
-    expect(at(179)).toBe(-1)
-    expect(at(180)).toBe(0)
-    expect(at(3679)).toBe(0)
-    expect(at(3680)).toBe(1)
+    expect(at(19)).toBe(-1)
+    expect(at(20)).toBe(0)
+    expect(at(3519)).toBe(0)
+    expect(at(3520)).toBe(1)
   })
 
   it('marks each section at its own anchor position', () => {
@@ -35,7 +35,7 @@ describe('sectionInView', () => {
     expect(sectionInView(taller)).toBe(3)
     expect(sectionInView({ ...taller, clicked: 2 })).toBe(2)
     expect(sectionInView({ ...taller, clicked: 1 })).toBe(3)
-    expect(sectionInView({ ...taller, clicked: 2, scrollY: 4000 })).toBe(1)
+    expect(sectionInView({ ...taller, clicked: 2, scrollY: 4000 })).toBe(2)
   })
 
   it('marks the last section at the end of the page', () => {

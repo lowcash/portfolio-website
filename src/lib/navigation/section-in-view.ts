@@ -10,8 +10,11 @@ type SectionInViewInput = {
   clicked?: number
 }
 
-/** A section becomes current when its top edge passes this share of the viewport. */
-const LINE = 0.4
+/**
+ * A section becomes current when its top edge passes this share of the viewport. Late enough that the window of the
+ * second-last section stays a few hundred pixels tall even at the end of the page, so a wheel flick cannot skip it.
+ */
+const LINE = 0.6
 /** Tolerance for fractional scroll positions. */
 const SLACK = 2
 
