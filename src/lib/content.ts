@@ -36,10 +36,6 @@ export const siteContent = {
         label: 'GitHub',
         href: 'https://github.com/lowcash',
       },
-      {
-        label: 'LinkedIn',
-        href: 'https://linkedin.com/in/lukáš-machala-00549114a',
-      },
     ],
   },
   featuredProjects: {

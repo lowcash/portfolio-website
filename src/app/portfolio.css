@@ -1,4 +1,4 @@
-/* Portfolio home: one three-column grid. Fonts load through layout.tsx. */
+/* Portfolio home: one twelve-column grid. Fonts load through layout.tsx. */
 
 /* The theme follows the system; data-theme on <html> (the toggle) overrides it in both directions. */
 :root {
@@ -6,10 +6,13 @@
   --pf-bg: #fff;
   --pf-ink: #14171a;
   --pf-soft: #50575e;
-  /* Spacing uses only the shared scale: 4, 8, 12, 16, 24, 32 (more only as page padding and section breaks). */
+  /* Spacing uses only the shared scale: 4, 8, 12, 16, 24, 32 (more only as page padding, section breaks and card rows). */
   --pf-gap: 24px;
   --pf-gutter: clamp(16px, 4vw, 80px);
   --pf-focus: #2f6fe0;
+  --pf-rule: #d5d9dc;
+  --pf-bar-h: 64px;
+  --pf-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +22,7 @@
     --pf-ink: #f1f3f4;
     --pf-soft: #a6aeb5;
     --pf-focus: #5b93f5;
+    --pf-rule: #2e3338;
   }
 }
 
@@ -28,12 +32,12 @@
   --pf-ink: #f1f3f4;
   --pf-soft: #a6aeb5;
   --pf-focus: #5b93f5;
+  --pf-rule: #2e3338;
 }
 
 html {
   background: var(--pf-bg);
-  scroll-behavior: smooth;
-  scroll-padding: 24px 0 0;
+  scroll-padding: calc(var(--pf-bar-h) + 24px) 0 0;
   overscroll-behavior: auto;
 }
 
@@ -51,7 +55,7 @@ body.pf {
   text-box: trim-both cap alphabetic;
 }
 
-.pf p:not(.pf-contact__links) > a:not(.pf-mail) {
+.pf p:not(.pf-links) > a:not(.pf-mail) {
   text-box: normal;
 }
 
@@ -88,23 +92,69 @@ body.pf {
 
 /* Top bar. */
 .pf-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 24px;
-  min-height: 72px;
+  min-height: var(--pf-bar-h);
+  margin: 0 calc(var(--pf-gutter) * -1);
+  padding: 0 var(--pf-gutter);
+  background: var(--pf-bg);
+}
+
+/* A hairline under the bar once the page has moved. */
+.pf-bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--pf-rule);
+  opacity: 0;
+}
+
+.pf-bar[data-scrolled]::after {
+  opacity: 1;
 }
 
 .pf-bar :is(a, button) {
-  padding: 10px 0;
+  position: relative;
+  padding: 16px 0;
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.pf-bar :is(a, button):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* The line under a bar link (hover, section in view) and under the mail address (hover) draws itself from the left. */
+.pf-bar a::after,
+.pf-mail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pf-bar a[aria-current]::after,
+.pf-mail:focus-visible::after {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .pf-bar a:hover::after,
+  .pf-mail:hover::after {
+    transform: none;
+  }
+
+  .pf-theme:hover {
+    color: var(--pf-ink);
+  }
 }
 
 .pf-theme {
@@ -113,6 +163,7 @@ body.pf {
   background: none;
   color: var(--pf-soft);
   font-family: inherit;
+  text-box: trim-both cap alphabetic;
   cursor: pointer;
 }
 
@@ -143,90 +194,130 @@ body.pf {
   display: inline;
 }
 
-/* One three-column grid carries the whole page. */
-.pf-grid {
+/* Twelve columns: headings in the first four, content in the other eight. */
+.pf-grid,
+.pf-sec {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px var(--pf-gap);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pf-gap);
 }
 
 .pf-hero {
-  align-items: end;
-  padding: 64px 0 72px;
+  row-gap: clamp(32px, 4.6vw, 80px);
+  padding: clamp(64px, 8.6vw, 136px) 0 clamp(48px, 6vw, 96px);
 }
 
 .pf-hero h1 {
-  grid-column: span 2;
-  font-size: clamp(44px, 7.4vw, 136px);
-  font-weight: 700;
+  grid-column: 1 / -1;
+  margin-left: -0.045em;
+  font-size: clamp(40px, 13.6vw, 262px);
+  font-weight: 650;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.037em;
+  white-space: nowrap;
 }
 
 .pf-hero p {
-  font-size: clamp(20px, 1.5vw, 26px);
+  grid-column: 5 / -1;
+  max-width: 24em;
+  font-size: clamp(20px, 2.1vw, 36px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* Land of Machala: the picture runs from edge to edge. */
+.pf-lead {
+  position: relative;
+}
+
+.pf-lead .pf-plate {
+  aspect-ratio: 2 / 1;
+  margin: 0 calc(var(--pf-gutter) * -1);
+}
+
+.pf-lead img {
+  object-position: 50% 60%;
+}
+
+.pf-lead__cap {
+  align-items: baseline;
+  padding-top: 32px;
+}
+
+.pf h2,
+.pf-lead h3 {
+  font-size: clamp(26px, 2.3vw, 40px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.pf-lead h3 {
+  grid-column: 1 / 5;
+}
+
+.pf-lead p {
+  grid-column: 5 / -1;
+  color: var(--pf-soft);
+  font-size: clamp(18px, 1.5vw, 24px);
   line-height: 1.4;
 }
 
-.pf h2 {
-  margin-bottom: 16px;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+/* A section: a hairline, the heading that stays while its content passes, and the content. */
+.pf-sec {
+  position: relative;
+  margin-top: clamp(80px, 10vw, 168px);
+  padding-top: 32px;
 }
 
-.pf-group + .pf-group,
-.pf-block {
-  margin-top: 88px;
+.pf-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--pf-rule);
+  transform-origin: left;
+}
+
+.pf-side {
+  grid-column: 1 / 5;
+}
+
+.pf h2 {
+  position: sticky;
+  top: calc(var(--pf-bar-h) + 32px);
+  max-width: 9em;
+  text-wrap: balance;
 }
 
 /* Cards: the whole card is the link. */
+.pf-cards {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px var(--pf-gap);
+}
+
 .pf-card {
   position: relative;
   min-width: 0;
-  container-type: inline-size;
 }
 
 .pf-card--wide {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 
 .pf-card h3 {
   margin-top: 16px;
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
 }
 
-.pf-card h3 a,
-.pf-lead h3 a {
-  text-decoration: none;
-}
-
-.pf-card h3 a::after,
-.pf-lead h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.pf-card:hover h3 a,
-.pf-lead:hover h3 a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.pf-card h3 a:focus-visible,
-.pf-lead h3 a:focus-visible {
-  outline: 0;
-}
-
-.pf-card:has(a:focus-visible),
-.pf-lead:has(a:focus-visible) {
-  outline: 3px solid var(--pf-focus);
-  outline-offset: 6px;
+.pf-card--wide h3 {
+  font-size: 24px;
+  letter-spacing: -0.018em;
 }
 
 .pf-card p {
@@ -234,27 +325,60 @@ body.pf {
   color: var(--pf-soft);
 }
 
+:is(.pf-card, .pf-lead) h3 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+:is(.pf-card, .pf-lead) h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+:is(.pf-card, .pf-lead):active h3 a {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  :is(.pf-card, .pf-lead):hover h3 a {
+    text-decoration-color: currentColor;
+  }
+}
+
+:is(.pf-card, .pf-lead) h3 a:focus-visible {
+  outline: 0;
+}
+
+:is(.pf-card, .pf-lead):has(a:focus-visible) {
+  outline: 3px solid var(--pf-focus);
+  outline-offset: 6px;
+}
+
 /* Previews stay dark in both themes; the colour of the plate marks the group. */
-.pf-group--library {
+.pf-sec--library {
   --pf-plate: #16223c;
-  --pf-line: #9dbdff;
 }
 
-.pf-group--production {
+.pf-sec--production {
   --pf-plate: #35181f;
-  --pf-line: #ffa3ad;
 }
 
-.pf-group--other {
+.pf-sec--other {
   --pf-plate: #142e25;
   --pf-line: #8fd6b6;
 }
 
 .pf-plate {
   overflow: hidden;
-  aspect-ratio: 5 / 3;
+  box-sizing: border-box;
+  aspect-ratio: 8 / 5;
   background: var(--pf-plate, #16181b);
   color: var(--pf-line);
+}
+
+.pf-card--wide .pf-plate {
+  aspect-ratio: 2 / 1;
 }
 
 .pf-plate :is(img, svg) {
@@ -266,158 +390,319 @@ body.pf {
 
 /* An app screen sits whole on its group colour. */
 .pf-plate--app {
-  box-sizing: border-box;
-  padding: 4%;
+  padding: 5%;
+}
+
+.pf-card--wide .pf-plate--app {
+  padding: 4.5%;
 }
 
 .pf-plate--app img {
   object-fit: contain;
 }
 
-/* A wide card is as high as a single one. */
-.pf-card--wide .pf-plate {
-  aspect-ratio: auto;
-  height: calc((100cqw - var(--pf-gap)) * 0.3);
+.pf-card .pf-plate--photo {
+  aspect-ratio: 1.72;
 }
 
-.pf-card--wide .pf-plate--app {
-  padding: 2%;
+.pf-plate--photo img {
+  object-position: 50% 0;
 }
 
 .pf-plate text {
   fill: #f4f6f5;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
 }
 
-/* Land of Machala: picture on two columns, text beside it. */
-.pf-lead {
-  position: relative;
-  grid-column: 1 / -1;
+/* Short sections: the first line sits on the baseline of the heading. */
+.pf-sec--about,
+.pf-sec--contact {
+  align-items: baseline;
+}
+
+:is(.pf-facts, .pf-links) a {
+  text-decoration-line: underline;
+}
+
+/* About: four facts, each under its own hairline and label. */
+.pf-facts {
+  grid-column: 5 / -1;
   display: grid;
-  grid-template-columns: subgrid;
-  align-items: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px var(--pf-gap);
 }
 
-.pf-lead .pf-plate {
-  grid-column: span 2;
-  aspect-ratio: 2480 / 1350;
+.pf-facts > div:nth-child(n + 3) {
+  padding-top: 32px;
+  border-top: 1px solid var(--pf-rule);
 }
 
-.pf-lead h3 {
-  font-size: clamp(28px, 2.6vw, 48px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-
-.pf-lead p {
-  margin-top: 16px;
+.pf-facts h3 {
   color: var(--pf-soft);
-  font-size: 19px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-/* About: the heading, then three equal columns (stacked on a phone; text blocks sit 16px apart there). */
-.pf-block.pf-about .pf-grid {
-  row-gap: 16px;
+.pf-facts p {
+  max-width: 24em;
+  margin-top: 16px;
+  font-size: clamp(19px, 1.65vw, 28px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
-.pf-contact {
-  padding-bottom: 96px;
+/* Contact: the address is the last big line of the page. */
+.pf-sec--contact {
+  padding-bottom: clamp(72px, 8vw, 128px);
 }
 
-.pf-contact__row {
-  align-items: end;
-  row-gap: 24px;
-}
-
-.pf-contact__row p:first-child {
-  grid-column: span 2;
-}
-
-.pf-mail {
-  display: block;
-  width: fit-content;
-  font-size: clamp(23px, 3.4vw, 60px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  text-decoration-thickness: 2px !important;
-}
-
-.pf-contact__links {
+.pf-links {
+  grid-column: 5 / -1;
   display: flex;
   gap: 24px;
+  align-items: baseline;
 }
 
-.pf-contact__links a {
+.pf-links a {
   padding: 4px 0;
 }
 
+.pf-mailrow {
+  grid-column: 1 / -1;
+  margin-top: clamp(56px, 8vw, 136px);
+}
+
+.pf-mail {
+  position: relative;
+  display: block;
+  width: fit-content;
+  /* the stem of the first letter, not its side bearing, meets the page edge */
+  margin-left: -0.045em;
+  font-size: clamp(20px, 7.85vw, 150px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pf-mail::after {
+  bottom: -0.3em;
+  left: 0.045em;
+  height: max(2px, 0.02em);
+}
+
 @media (max-width: 760px) {
+  :root {
+    --pf-bar-h: 56px;
+  }
+
   .pf-bar {
-    min-height: 60px;
     gap: 16px;
   }
 
-  .pf-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .pf-hero h1 {
+    font-size: 13.2vw;
   }
 
-  .pf-theme {
-    margin-left: 0;
-  }
-
-  .pf-hero h1,
-  .pf-card--wide,
-  .pf-lead .pf-plate,
-  .pf-contact__row p:first-child {
-    grid-column: auto;
-  }
-
-  .pf-hero {
-    gap: 16px;
-    padding: 40px 0 56px;
-  }
-
-  .pf-group .pf-grid,
-  .pf-block .pf-grid {
-    row-gap: 32px;
-  }
-
-  .pf-card--wide .pf-plate {
-    height: auto;
-    aspect-ratio: 5 / 3;
-  }
-
-  .pf-card--wide .pf-plate--app {
-    padding: 4%;
-  }
-
-  .pf-lead {
-    row-gap: 16px;
+  .pf-hero p,
+  .pf-lead h3,
+  .pf-lead p,
+  .pf-side,
+  .pf-cards,
+  .pf-facts,
+  .pf-links {
+    grid-column: 1 / -1;
   }
 
   .pf-lead .pf-plate {
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
   }
 
   .pf-lead img {
-    object-position: 30% 50%;
+    object-position: 32% 50%;
   }
 
-  .pf-group + .pf-group,
-  .pf-block {
-    margin-top: 64px;
+  .pf-lead__cap {
+    row-gap: 16px;
+    padding-top: 24px;
+  }
+
+  .pf-sec {
+    padding-top: 24px;
   }
 
   .pf h2 {
-    font-size: 25px;
+    position: static;
+    max-width: none;
+    margin-bottom: 24px;
+  }
+
+  .pf-cards,
+  .pf-facts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .pf-card--wide .pf-plate:not(.pf-plate--photo) {
+    aspect-ratio: 8 / 5;
+  }
+
+  .pf-card .pf-plate--app {
+    padding: 6%;
+  }
+
+  .pf-card--wide h3 {
+    font-size: 20px;
+  }
+
+  .pf-facts {
+    row-gap: 24px;
+  }
+
+  .pf-facts > div:nth-child(n + 2) {
+    padding-top: 24px;
+    border-top: 1px solid var(--pf-rule);
+  }
+
+  .pf-facts p {
+    margin-top: 16px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 374px) {
+  .pf-bar {
+    gap: 10px;
+  }
+
+  .pf-bar :is(a, button) {
+    font-size: 14px;
+  }
+}
+
+/* Motion: one entrance, one parallax, and rules that draw themselves. None of it runs with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+  }
+
+  .pf-bar::after {
+    transition: opacity 0.3s;
+  }
+
+  .pf-bar a::after {
+    transition: transform 0.35s var(--pf-ease);
+  }
+
+  .pf-mail::after {
+    transition: transform 0.5s var(--pf-ease);
+  }
+
+  :is(.pf-card, .pf-lead) h3 a {
+    transition: text-decoration-color 0.25s;
+  }
+
+  [data-r] {
+    transition:
+      opacity 0.8s var(--pf-ease),
+      translate 0.8s var(--pf-ease);
+  }
+
+  /* The right one of two neighbours follows a moment later. */
+  .pf-card[data-r]:nth-child(odd):not(.pf-card--wide),
+  .pf-facts > [data-r]:nth-child(even) {
+    transition-delay: 0.09s;
+  }
+
+  .pf-sec::before {
+    transition: transform 1.1s var(--pf-ease);
+  }
+
+  /* data-wait is set by HomeMotion on what is still below the screen. */
+  [data-r][data-wait] {
+    opacity: 0;
+    translate: 0 20px;
+    transition: none;
+  }
+
+  .pf-sec[data-wait]::before {
+    transform: scaleX(0);
+    transition: none;
+  }
+
+  .pf-plate :is(img, svg) {
+    transition: scale 0.9s var(--pf-ease);
+  }
+
+  @media (hover: hover) {
+    .pf-card:hover :is(img, svg) {
+      scale: 1.015;
+    }
+  }
+
+  /* Parallax: a picture moves a little more slowly than its frame. It follows the scroll position itself, so touch,
+     wheel and keyboard scrolling all drive it, and a browser without view timelines shows a still picture. */
+  @supports (animation-timeline: view()) {
+    .pf-plate {
+      view-timeline: --pf-plate block;
+    }
+
+    .pf-plate :is(img, svg) {
+      animation: linear both;
+      animation-timeline: --pf-plate;
+    }
+
+    .pf-lead img {
+      height: 116%;
+      animation-name: pf-drift-lead;
+    }
+
+    .pf-plate--photo img {
+      height: 107.5%;
+      animation-name: pf-drift-photo;
+    }
+
+    .pf-plate--app img {
+      animation-name: pf-drift-app;
+    }
+  }
+}
+
+@keyframes pf-drift-lead {
+  from {
+    transform: translateY(-13.7%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pf-drift-photo {
+  from {
+    transform: translateY(-6.9%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pf-drift-app {
+  from {
+    transform: translateY(3%);
+  }
+
+  to {
+    transform: translateY(-3%);
+  }
+}
+
+@media print {
+  [data-r][data-wait] {
+    opacity: 1;
+    translate: none;
   }
 }

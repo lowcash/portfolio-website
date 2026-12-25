@@ -32,13 +32,13 @@ test.describe('Portfolio smoke baseline', () => {
     }
   })
 
-  test('contact exposes the mail, GitHub and LinkedIn links', async ({ page }) => {
+  test('contact exposes the mail and GitHub links, no LinkedIn', async ({ page }) => {
     const contact = page.locator('#contact')
     await expect(contact.getByRole('link', { name: 'lukas.lowcash@gmail.com' })).toHaveAttribute(
       'href',
       'mailto:lukas.lowcash@gmail.com',
     )
     await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/lowcash')
-    await expect(contact.getByRole('link', { name: 'LinkedIn' })).toBeVisible()
+    await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveCount(0)
   })
 })

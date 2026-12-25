@@ -7,9 +7,7 @@ test.describe('Layout rhythm (desktop)', () => {
     await page.goto('/')
     await page.waitForLoadState('load')
     const margins = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('.pf-group + .pf-group, .pf-block')).map(
-        (el) => getComputedStyle(el).marginTop,
-      ),
+      Array.from(document.querySelectorAll('.pf-sec')).map((el) => getComputedStyle(el).marginTop),
     )
     expect(margins.length).toBeGreaterThan(0)
     expect(new Set(margins).size).toBe(1)

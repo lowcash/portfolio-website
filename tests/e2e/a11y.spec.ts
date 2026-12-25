@@ -35,6 +35,13 @@ test.describe('Automated accessibility scan', () => {
     await page.waitForLoadState('load')
     await page.getByRole('navigation', { name: 'main' }).getByRole('link', { name: 'Contact' }).click()
     await expect(page.locator('#contact')).toBeInViewport()
+    // text that is still fading in has no final contrast yet
+    await expect(page.locator('[data-r][data-wait]')).toHaveCount(0)
+    await expect
+      .poll(() =>
+        page.locator('[data-r]').evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === '1')),
+      )
+      .toBe(true)
 
     const blocking = blockingOf(await scan(page))
 

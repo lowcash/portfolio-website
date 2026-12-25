@@ -11,7 +11,7 @@ test.describe('Responsive and accessibility baseline', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
-  test('client cards stack on a phone and share a row on desktop', async ({ page }) => {
+  test('client cards stack on a phone; on desktop one is wide and two share a row', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('load')
     const cards = page.locator('#work .pf-client')
@@ -23,7 +23,7 @@ test.describe('Responsive and accessibility baseline', () => {
     expect(second?.y ?? 0).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0) - 1)
 
     await page.setViewportSize({ width: 1280, height: 844 })
-    expect((await cards.nth(1).boundingBox())?.y).toBe((await cards.nth(0).boundingBox())?.y)
+    expect((await cards.nth(2).boundingBox())?.y).toBe((await cards.nth(1).boundingBox())?.y)
   })
 
   test('skip link targets the main content landmark', async ({ page }) => {
@@ -41,8 +41,15 @@ test.describe('Responsive and accessibility baseline', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await page.waitForLoadState('load')
-    await expect(page.locator('.pf-hero h1')).toBeVisible()
-    const duration = await page.evaluate(() => getComputedStyle(document.body).scrollBehavior)
-    expect(['auto', 'smooth']).toContain(duration)
+    const state = await page.evaluate(() => ({
+      scroll: getComputedStyle(document.documentElement).scrollBehavior,
+      waiting: document.querySelectorAll('[data-wait]').length,
+      moving: Array.from(document.querySelectorAll('.pf-plate :is(img, svg)')).filter(
+        (el) => getComputedStyle(el).animationName !== 'none',
+      ).length,
+      hidden: Array.from(document.querySelectorAll('[data-r]')).filter((el) => getComputedStyle(el).opacity !== '1')
+        .length,
+    }))
+    expect(state).toEqual({ scroll: 'auto', waiting: 0, moving: 0, hidden: 0 })
   })
 })

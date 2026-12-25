@@ -16,7 +16,6 @@ type PortfolioSiteConfig = {
     readonly githubUrl: `https://${string}`
     readonly jobTitle: string
     readonly knowsAbout: readonly string[]
-    readonly linkedinUrl: `https://${string}`
     readonly name: string
   }
   readonly manifest: {
@@ -59,7 +58,6 @@ const SITE_CONFIG = {
     jobTitle: 'Software Engineer',
     email: 'lukas.lowcash@gmail.com',
     githubUrl: 'https://github.com/lowcash',
-    linkedinUrl: 'https://linkedin.com/in/lukáš-machala-00549114a',
     knowsAbout: [
       'Python',
       'TypeScript',

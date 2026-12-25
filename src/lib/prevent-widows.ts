@@ -38,5 +38,7 @@ export function formatTypography(str: string): string {
       .replace(/\bas\s+Lowcash\b/gi, 'as\u00A0Lowcash')
       .replace(/\bdrum\s+&\s+bass\b/gi, 'drum\u00A0&\u00A0bass')
       .replace(/\bInteractive\s+Dev\s+Console\b/gi, 'Interactive\u00A0Dev\u00A0Console')
+      // 5. A short last word never stands alone on its line: it is bound to the word before it
+      .replace(/\s(\S{1,5})$/, '\u00A0$1')
   )
 }

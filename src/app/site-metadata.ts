@@ -83,7 +83,7 @@ export const PERSON_JSON_LD: WithContext<Person> = {
   jobTitle: PERSON_PROFILE.jobTitle,
   description: SITE_IDENTITY.description,
   email: PERSON_PROFILE.email,
-  sameAs: [PERSON_PROFILE.githubUrl, PERSON_PROFILE.linkedinUrl],
+  sameAs: [PERSON_PROFILE.githubUrl],
   knowsAbout: [...PERSON_PROFILE.knowsAbout],
 }
 

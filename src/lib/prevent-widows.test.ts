@@ -40,4 +40,10 @@ describe('formatTypography', () => {
     expect(formatTypography('mix drum & bass sets as Lowcash')).toContain('as\u00A0Lowcash')
     expect(formatTypography('open Interactive Dev Console')).toContain('Interactive\u00A0Dev\u00A0Console')
   })
+
+  it('never leaves a single short word alone on the last line', () => {
+    expect(formatTypography('Live glassblowing show now')).toContain('show\u00A0now')
+    expect(formatTypography('Guided breathing rounds with a timer')).toContain('a\u00A0timer')
+    expect(formatTypography('Gallery of UI effects and components.')).toContain('components.')
+  })
 })

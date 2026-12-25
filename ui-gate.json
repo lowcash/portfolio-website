@@ -7,5 +7,37 @@
   ],
   "widths": [1280, 390],
   "schemes": ["dark", "light"],
-  "ready": "/"
+  "ready": "/",
+  "exempt": [
+    {
+      "rule": "clip",
+      "within": "pf-plate",
+      "reason": "Parallax: the picture is taller than its frame and is cropped by it on purpose (approved motion mockup 2026-12-25)"
+    },
+    {
+      "rule": "loose-v",
+      "within": "pf-hero",
+      "reason": "Display type: the name is up to 262 px high, the air below it scales with it (approved mockup)"
+    },
+    {
+      "rule": "gap-token",
+      "within": "pf-hero",
+      "reason": "Display type: the air below the name scales with the viewport, not with the text rhythm (approved mockup)"
+    },
+    {
+      "rule": "rule-gap",
+      "within": "pf-facts",
+      "reason": "The hairline separates the rows of the About grid, so the grid row gap applies, not the text rhythm"
+    },
+    {
+      "rule": "gap-token",
+      "within": "pf-bar",
+      "reason": "On a phone the theme button sits at the right edge, the space before it is what is left of the bar"
+    },
+    {
+      "rule": "gap-uneven",
+      "within": "pf-bar",
+      "reason": "On a phone the theme button sits at the right edge, the space before it is what is left of the bar"
+    }
+  ]
 }

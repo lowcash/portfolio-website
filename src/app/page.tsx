@@ -1,5 +1,6 @@
 import { formatTypography } from '@/lib/prevent-widows'
 
+import { HomeMotion } from '@/components/features/home-motion'
 import { ResearchDiagram } from '@/components/features/research-diagram'
 import { ThemeToggle } from '@/components/features/theme-toggle'
 
@@ -24,7 +25,7 @@ const LIBRARY: App[] = [
 ]
 
 const PRODUCTION: App[] = [
-  { id: 'composer', name: 'Composer', line: 'Writes beats, basslines and melodies, with export.' },
+  { id: 'composer', name: 'Composer', line: 'Writes beats, basslines and melodies, with export.', wide: true },
   { id: 'audio-mastering', name: 'Audio Mastering', line: 'Masters DJ set recordings to a fixed loudness.' },
   { id: 'video-editor', name: 'Video Editor', line: 'Syncs several cameras to the audio and renders the cut.' },
 ]
@@ -40,6 +41,7 @@ const CLIENTS = [
     line: 'Yacht service',
     href: 'https://pinkladyphuket.com/',
     shot: 'pink-lady-yachting',
+    wide: true,
   },
   {
     name: 'Pohlazení po těle a duši',
@@ -57,9 +59,11 @@ const CLIENTS = [
   },
 ]
 
+const cardClass = (kind: string, wide?: boolean) => `pf-card ${kind}${wide ? ' pf-card--wide' : ''}`
+
 function AppCard({ app }: { app: App }) {
   return (
-    <li className={app.wide ? 'pf-card pf-app pf-card--wide' : 'pf-card pf-app'}>
+    <li className={cardClass('pf-app', app.wide)} data-r>
       <div className='pf-plate pf-plate--app'>
         <img src={`/work/apps/${app.id}.webp`} alt={`${app.name} screen`} width={640} height={400} loading='lazy' />
       </div>
@@ -71,9 +75,32 @@ function AppCard({ app }: { app: App }) {
   )
 }
 
+/** One section of the page: the heading stays in the left column, the content runs in the right one. */
+function Section({
+  id,
+  heading,
+  kind,
+  children,
+}: {
+  id: string
+  heading: string
+  kind?: string
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} className={kind ? `pf-sec pf-sec--${kind}` : 'pf-sec'} aria-labelledby={`${id}-h`}>
+      <div className='pf-side'>
+        <h2 id={`${id}-h`}>{formatTypography(heading)}</h2>
+      </div>
+      {children}
+    </section>
+  )
+}
+
 export default function HomePage() {
   return (
     <div className='pf-frame'>
+      <HomeMotion />
       <nav id='top' className='pf-bar' aria-label='main'>
         <a href='#apps'>Apps</a>
         <a href='#work'>Work</a>
@@ -89,53 +116,46 @@ export default function HomePage() {
         </header>
 
         <div id='apps'>
-          <section className='pf-group' aria-label='Land of Machala'>
-            <ul className='pf-grid'>
-              <li className='pf-app pf-lead'>
-                <div className='pf-plate'>
-                  <img
-                    src='/work/apps/land-of-machala.webp'
-                    srcSet='/work/apps/land-of-machala-1240.webp 1240w, /work/apps/land-of-machala.webp 2480w'
-                    // on a phone the square crop shows the picture about 185vw wide
-                    sizes='(max-width: 760px) 185vw, 66vw'
-                    alt='A villager on a lane in front of timber-framed houses'
-                    width={2480}
-                    height={1350}
-                    fetchPriority='high'
-                  />
-                </div>
-                <div>
-                  <h3>
-                    <a href={appUrl('land-of-machala')}>Land of Machala</a>
-                  </h3>
-                  <p>{formatTypography('A photorealistic village to walk around in the browser')}</p>
-                </div>
-              </li>
-            </ul>
+          <section className='pf-app pf-lead' aria-label='Land of Machala'>
+            <div className='pf-plate'>
+              <img
+                src='/work/apps/land-of-machala.webp'
+                srcSet='/work/apps/land-of-machala-1240.webp 1240w, /work/apps/land-of-machala.webp 2480w'
+                // on a phone the upright crop shows the picture about 266vw wide
+                sizes='(max-width: 760px) 266vw, 100vw'
+                alt='A villager on a lane in front of timber-framed houses'
+                width={2480}
+                height={1350}
+                fetchPriority='high'
+              />
+            </div>
+            <div className='pf-grid pf-lead__cap'>
+              <h3>
+                <a href={appUrl('land-of-machala')}>Land of Machala</a>
+              </h3>
+              <p>{formatTypography('A photorealistic village to walk around in the browser')}</p>
+            </div>
           </section>
 
-          <section className='pf-group pf-group--library' aria-labelledby='g-library'>
-            <h2 id='g-library'>DJ and music library</h2>
-            <ul className='pf-grid'>
+          <Section id='library' heading='DJ and music library' kind='library'>
+            <ul className='pf-cards'>
               {LIBRARY.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
             </ul>
-          </section>
+          </Section>
 
-          <section className='pf-group pf-group--production' aria-labelledby='g-production'>
-            <h2 id='g-production'>Audio and video production</h2>
-            <ul className='pf-grid'>
+          <Section id='production' heading='Audio and video production' kind='production'>
+            <ul className='pf-cards'>
               {PRODUCTION.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
             </ul>
-          </section>
+          </Section>
 
-          <section className='pf-group pf-group--other' aria-labelledby='g-other'>
-            <h2 id='g-other'>Research and other</h2>
-            <ul className='pf-grid'>
-              <li className='pf-card'>
+          <Section id='other' heading='Research and other' kind='other'>
+            <ul className='pf-cards'>
+              <li className='pf-card pf-card--wide' data-r>
                 <div className='pf-plate'>
                   <ResearchDiagram />
                 </div>
@@ -148,15 +168,14 @@ export default function HomePage() {
                 <AppCard key={app.id} app={app} />
               ))}
             </ul>
-          </section>
+          </Section>
         </div>
 
-        <section id='work' className='pf-block' aria-labelledby='work-h'>
-          <h2 id='work-h'>Work</h2>
-          <ul className='pf-grid'>
+        <Section id='work' heading='Work'>
+          <ul className='pf-cards'>
             {CLIENTS.map((client) => (
-              <li key={client.href} className='pf-card pf-client'>
-                <div className='pf-plate'>
+              <li key={client.href} className={cardClass('pf-client', client.wide)} data-r>
+                <div className='pf-plate pf-plate--photo'>
                   <img
                     src={`/work/${client.shot}.webp`}
                     alt={`${client.name} home page`}
@@ -167,50 +186,60 @@ export default function HomePage() {
                 </div>
                 <h3>
                   <a href={client.href} lang={client.lang}>
-                    {client.name}
+                    {formatTypography(client.name)}
                   </a>
                 </h3>
                 <p>{client.line}</p>
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
 
-        <section id='about' className='pf-block pf-about' aria-labelledby='about-h'>
-          <h2 id='about-h'>About</h2>
-          <div className='pf-grid'>
-            <p>
-              {formatTypography(
-                'Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms',
-              )}
-            </p>
-            <p>
-              {formatTypography(
-                'Computer graphics at VŠB – Technical University of Ostrava (Bc. 2017, Ing. 2020). Thesis: a collaborative AR system in C++ and OpenCV, ',
-              )}
-              <a href='https://youtu.be/8PpEFLIw7TY'>demo video</a>
-            </p>
-            <p>
-              {formatTypography('Off duty: drum & bass as ')}
-              <a href='https://www.youtube.com/@LTDLowcash'>lowcash</a>
-            </p>
+        <Section id='about' heading='About' kind='about'>
+          <div className='pf-facts'>
+            <div data-r>
+              <h3>Work</h3>
+              <p>
+                {formatTypography(
+                  'Four years on 2D web games and Next.js admin dashboards, three years on ASP.NET MVC CRM platforms',
+                )}
+              </p>
+            </div>
+            <div data-r>
+              <h3>Education</h3>
+              <p>
+                {formatTypography(
+                  'Computer graphics at VŠB – Technical University of Ostrava (Bc.\u00A02017, Ing.\u00A02020)',
+                )}
+              </p>
+            </div>
+            <div data-r>
+              <h3>Thesis project</h3>
+              <p>
+                {formatTypography('A collaborative AR system in C++ and OpenCV, ')}
+                <a href='https://youtu.be/8PpEFLIw7TY'>{'demo\u00A0video'}</a>
+              </p>
+            </div>
+            <div data-r>
+              <h3>Music</h3>
+              <p>
+                {formatTypography('Off duty: drum & bass as ')}
+                <a href='https://www.youtube.com/@LTDLowcash'>lowcash</a>
+              </p>
+            </div>
           </div>
-        </section>
+        </Section>
 
-        <section id='contact' className='pf-block pf-contact' aria-labelledby='contact-h'>
-          <h2 id='contact-h'>Contact</h2>
-          <div className='pf-grid pf-contact__row'>
-            <p>
-              <a className='pf-mail' href='mailto:lukas.lowcash@gmail.com'>
-                lukas.lowcash@gmail.com
-              </a>
-            </p>
-            <p className='pf-contact__links'>
-              <a href='https://github.com/lowcash'>GitHub</a>
-              <a href='https://linkedin.com/in/lukáš-machala-00549114a'>LinkedIn</a>
-            </p>
-          </div>
-        </section>
+        <Section id='contact' heading='Contact' kind='contact'>
+          <p className='pf-links'>
+            <a href='https://github.com/lowcash'>GitHub</a>
+          </p>
+          <p className='pf-mailrow' data-r>
+            <a className='pf-mail' href='mailto:lukas.lowcash@gmail.com'>
+              lukas.lowcash@gmail.com
+            </a>
+          </p>
+        </Section>
       </main>
     </div>
   )
