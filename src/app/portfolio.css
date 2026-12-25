@@ -463,6 +463,12 @@ body.pf {
   padding-bottom: clamp(72px, 8vw, 128px);
 }
 
+/* About keeps a scroll range of its own: its bottom space is 40% of a screen, so a wheel flick of a screen's worth
+   cannot skip it (a section is marked from its top to the next section's top). */
+.pf-sec--about {
+  padding-bottom: 40vh;
+}
+
 .pf-links {
   grid-column: 5 / -1;
   display: flex;
